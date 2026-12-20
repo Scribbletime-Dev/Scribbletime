@@ -14,6 +14,9 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import io.github.scribbletime.ui.theme.LocalVintage
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.border
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
@@ -252,12 +255,12 @@ private fun MoodChart(days: List<Pair<LocalDate, Int>>) {
     }
 }
 
-/** One square per day of the year: rows are months, coloured by mood. */
+/** One dot per day of the year: rows are months, coloured by mood; days without notes are thin rings. */
 @Composable
 private fun YearInPixels(entries: List<Entry>, today: LocalDate) {
     var year by rememberSaveable { mutableIntStateOf(today.year) }
     val moods = remember(entries, year) { InsightsCalculator.yearMoods(entries, year) }
-    val empty = MaterialTheme.colorScheme.surfaceVariant
+    val ring = LocalVintage.current.line
     val noMood = MaterialTheme.colorScheme.primary.copy(alpha = 0.35f)
 
     Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
@@ -284,12 +287,12 @@ private fun YearInPixels(entries: List<Entry>, today: LocalDate) {
                         Box(cell)
                     } else {
                         val mood = moods[ym.atDay(day)]
-                        val color = when {
-                            mood == null -> empty
-                            mood == 0 -> noMood
-                            else -> Mood.of(mood)?.color ?: noMood
+                        if (mood == null) {
+                            Box(cell.border(1.dp, ring, CircleShape))
+                        } else {
+                            val color = if (mood == 0) noMood else Mood.of(mood)?.color ?: noMood
+                            Box(cell.clip(CircleShape).background(color.copy(alpha = 0.88f)))
                         }
-                        Box(cell.clip(RoundedCornerShape(2.dp)).background(color))
                     }
                 }
             }
