@@ -40,7 +40,7 @@ Scribbletime (working name) is a free, open-source, **offline** diary app for An
 
 ### Package ID
 
-Set to `io.github.scribbletime` (code under `app/src/main/java/io/github/scribbletime/`). It is the reverse of `scribbletime.github.io`, which only the ScribbleTime organization can own. It can never change after the first public release.
+Set to `io.github.scribbletime` (code under `app/src/main/java/io/github/scribbletime/`). Kept on purpose although the repository lives under `ScribbleTime-Dev` (see section 1). It can never change after the first public release.
 
 ---
 
