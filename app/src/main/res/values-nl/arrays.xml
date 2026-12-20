@@ -35,4 +35,18 @@
         <item>## Drie goede dingen\n1. \n2. \n3. \n</item>
         <item>## Ochtendpagina\'s\nSchrijf vijf minuten zonder te stoppen.\n\n</item>
     </string-array>
+    <!-- Standaardtags; dezelfde volgorde als in het Engels. -->
+    <string-array name="default_tags">
+        <item>Werk</item>
+        <item>Sport</item>
+        <item>Vrienden</item>
+        <item>Familie</item>
+        <item>Partner</item>
+        <item>Muziek</item>
+        <item>Buiten</item>
+        <item>Ontspannen</item>
+        <item>Goed geslapen</item>
+        <item>Slecht geslapen</item>
+        <item>Productief</item>
+    </string-array>
 </resources>

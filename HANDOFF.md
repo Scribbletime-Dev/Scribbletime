@@ -207,7 +207,7 @@ scribbletime/
 - **Not yet run on a device**: it compiles and the logic tests pass, but screens, notifications, widget, lock and backups have only been checked in code. Spacing and sizes may need tuning compared with the demo.
 - **Daylio import** follows Daylio's documented CSV columns but hasn't been tested with a real export.
 - **Notification mood buttons** use a custom layout (Android allows only three normal action buttons). Check how it looks on your phone's Android version.
-- **Default tag names** are English even in Dutch; they are user data, so translating them only applies to new installs.
+- **Default tags** are translated (`default_tags` in `res/values*/arrays.xml`, same order in every language). Choosing a language, on first launch or in Settings, renames default tags that are still unchanged, also in existing notes; tags the person made or renamed stay as they are. A new language needs its own `default_tags` list.
 - **The word patterns in Insights** use an English stop-word list.
 - **Name** "Scribbletime" is a working name. Check Play Store/F-Droid availability before the final choice.
 

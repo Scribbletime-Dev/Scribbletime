@@ -70,6 +70,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.github.scribbletime.MainActivity
 import io.github.scribbletime.R
+import io.github.scribbletime.ScribbletimeApp
 import io.github.scribbletime.ui.theme.VintageTopBar
 import io.github.scribbletime.data.ThemeMode
 import io.github.scribbletime.system.Reminders
@@ -441,6 +442,7 @@ fun SettingsScreen(vm: DiaryViewModel, onManageTags: () -> Unit) {
             confirmButton = {
                 TextButton(onClick = {
                     pickLanguage = false
+                    (context.applicationContext as ScribbletimeApp).translateDefaultTags(choice)
                     Languages.set(choice)
                 }) { Text(stringResource(R.string.ok)) }
             },

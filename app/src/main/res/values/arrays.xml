@@ -36,4 +36,18 @@
         <item>## Three good things\n1. \n2. \n3. \n</item>
         <item>## Morning pages\nWrite without stopping for five minutes.\n\n</item>
     </string-array>
+    <!-- Default tags for new installs; same order in every language (index = same tag). -->
+    <string-array name="default_tags">
+        <item>Work</item>
+        <item>Sport</item>
+        <item>Friends</item>
+        <item>Family</item>
+        <item>Partner</item>
+        <item>Music</item>
+        <item>Outdoors</item>
+        <item>Relaxed</item>
+        <item>Good sleep</item>
+        <item>Bad sleep</item>
+        <item>Productive</item>
+    </string-array>
 </resources>

@@ -69,6 +69,7 @@ class MainActivity : AppCompatActivity() {
                 when {
                     !settings.languageChosen -> LanguageScreen(onChosen = { tag ->
                         app.settings.update { it.copy(languageChosen = true) }
+                        app.translateDefaultTags(tag)
                         Languages.set(tag)
                     })
                     settings.lock && locked -> LockScreen(onUnlock = ::authenticate)
