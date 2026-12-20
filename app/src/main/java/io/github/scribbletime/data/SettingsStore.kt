@@ -15,7 +15,7 @@ enum class FontChoice { CLEAR, CLASSIC, HANDWRITING, TYPEWRITER, MODERN }
 enum class TextSize(val scale: Float) { SMALL(0.92f), MEDIUM(1f), LARGE(1.14f) }
 
 data class Settings(
-    val theme: ThemeMode = ThemeMode.SYSTEM,
+    val theme: ThemeMode = ThemeMode.LIGHT,
     /** Material You wallpaper colours. Off by default: they would replace the paper look. */
     val dynamicColor: Boolean = false,
     val font: FontChoice = FontChoice.CLEAR,

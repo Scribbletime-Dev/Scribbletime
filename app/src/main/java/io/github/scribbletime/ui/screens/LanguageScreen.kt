@@ -18,7 +18,10 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import android.content.res.Configuration
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -26,6 +29,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
@@ -33,6 +38,7 @@ import io.github.scribbletime.R
 import io.github.scribbletime.ui.theme.BrandFont
 import io.github.scribbletime.ui.theme.paper
 import io.github.scribbletime.ui.Languages
+import java.util.Locale
 
 /**
  * Shown once, on first launch. The welcome text is in the phone's language when we have it;
@@ -41,6 +47,8 @@ import io.github.scribbletime.ui.Languages
 @Composable
 fun LanguageScreen(onChosen: (String) -> Unit) {
     var selected by rememberSaveable { mutableStateOf(Languages.suggested()) }
+    // Preview the texts in the ticked language; Continue then makes it the app language.
+    InLanguage(selected) {
     Surface(Modifier.fillMaxSize().paper(), color = Color.Transparent) {
         Column(
             Modifier
@@ -68,6 +76,23 @@ fun LanguageScreen(onChosen: (String) -> Unit) {
             )
         }
     }
+    }
+}
+
+/** Shows [content] with string resources in the language [tag], without changing the app language. */
+@Composable
+private fun InLanguage(tag: String, content: @Composable () -> Unit) {
+    val context = LocalContext.current
+    val configuration = LocalConfiguration.current
+    val localized = remember(tag, configuration) {
+        Configuration(configuration).apply { setLocale(Locale.forLanguageTag(tag)) }
+    }
+    val localizedContext = remember(localized, context) { context.createConfigurationContext(localized) }
+    CompositionLocalProvider(
+        LocalConfiguration provides localized,
+        LocalContext provides localizedContext,
+        content = content,
+    )
 }
 
 /** Radio list of the shipped languages; [selected] null means "phone language" (settings only). */

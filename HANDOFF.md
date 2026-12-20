@@ -224,6 +224,7 @@ scribbletime/
 | Style | Light vintage diary, beige, less brown; clearer default font with a font picker |
 | Paper texture | Option A, fine grain |
 | Mood colours | Vintage ink tones (red → green) |
+| Theme | **Light by default** (does not follow the phone's dark mode); dark is an option in Settings → Theme |
 | Wallpaper colours (Material You) | Off by default, so the paper look stays |
 | Calendar | Grid first, smaller circles, thick wax ring for today, Today line + **+ Note** button, no month count, no "On this day" |
 | Entries | Search + Filter sheet, removable chips, grouped by day |

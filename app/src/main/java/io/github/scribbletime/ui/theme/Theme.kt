@@ -4,6 +4,7 @@ import android.os.Build
 import androidx.annotation.DrawableRes
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.ColorScheme
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Typography
 import androidx.compose.material3.darkColorScheme
@@ -115,8 +116,9 @@ private val LightColors = lightColorScheme(
 )
 
 private val DarkColors = darkColorScheme(
-    primary = Color(0xFFE08A7F),
-    onPrimary = Color(0xFF3A120E),
+    // Wax red in both modes, as in the demo.
+    primary = Color(0xFFA8423A),
+    onPrimary = Color(0xFFFFF6EA),
     primaryContainer = Color(0xFF3D352A),
     onPrimaryContainer = Color(0xFFECE3CF),
     secondary = Color(0xFFCBB894),
@@ -140,7 +142,7 @@ private val DarkColors = darkColorScheme(
     outlineVariant = Color(0xFF3F382D),
     inverseSurface = Color(0xFFECE3CF),
     inverseOnSurface = Color(0xFF26221C),
-    inversePrimary = Color(0xFFA8423A),
+    inversePrimary = Color(0xFFE08A7F),
     error = Color(0xFFF2B8B5),
 )
 
@@ -227,6 +229,9 @@ fun ScribbletimeTheme(
     }
     val typography = remember(font, textSize) { vintageTypography(font, textSize) }
     CompositionLocalProvider(LocalVintage provides if (darkTheme) DarkVintage else LightVintage) {
-        MaterialTheme(colorScheme = colors, typography = typography, content = content)
+        MaterialTheme(colorScheme = colors, typography = typography) {
+            // Screens draw on transparent surfaces over the paper; without this, text falls back to black.
+            CompositionLocalProvider(LocalContentColor provides colors.onSurface, content = content)
+        }
     }
 }
