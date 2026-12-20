@@ -38,6 +38,11 @@
     <string name="preview">Voorbeeld</string>
     <string name="edit">Bewerken</string>
     <string name="new_tag">+ Tag</string>
+    <string name="select_mood">Kies stemming</string>
+    <string name="no_mood">Geen stemming</string>
+    <string name="add_tag">+ Tag toevoegen</string>
+    <string name="remove_tag">%1$s verwijderen</string>
+    <string name="done">Klaar</string>
     <string name="add_photo">Foto toevoegen</string>
     <string name="remove_photo">Foto verwijderen</string>
     <string name="format_bold">Vet</string>

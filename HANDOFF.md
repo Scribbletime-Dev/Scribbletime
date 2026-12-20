@@ -24,6 +24,7 @@ Scribbletime (working name) is a free, open-source, **offline** diary app for An
 - **Organization:** none. An earlier `ScribbleTime` organization was deleted on 20 Dec 2026; decision: **the repository stays at `Scribbletime-Dev/Scribbletime` for good** (mainly a personal app).
 - **Package ID** `io.github.scribbletime` stays. It does not match the account name; that only matters if F-Droid asks for proof of ownership, which can be handled then.
 - Actions runs the unit tests and builds a debug APK on every push to `main`: repository → **Actions** → latest run → download **scribbletime-debug-apk**, unzip, open `app-debug.apk` on the phone and allow installing from that source.
+- **Debug signing:** `app/debug.keystore` is a shared debug key, committed on purpose (passwords `android`). Every debug build, local or from Actions, installs over the previous one without uninstalling. It is not the release key.
 - When committing from Windows, keep `gradlew` executable: `git update-index --chmod=+x gradlew`.
 
 ### Build locally in VS Code (faster while tweaking)

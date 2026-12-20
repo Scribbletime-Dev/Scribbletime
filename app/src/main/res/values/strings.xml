@@ -40,6 +40,11 @@
     <string name="preview">Preview</string>
     <string name="edit">Edit</string>
     <string name="new_tag">+ Tag</string>
+    <string name="select_mood">Select mood</string>
+    <string name="no_mood">No mood</string>
+    <string name="add_tag">+ Add tag</string>
+    <string name="remove_tag">Remove %1$s</string>
+    <string name="done">Done</string>
     <string name="add_photo">Add photo</string>
     <string name="remove_photo">Remove photo</string>
     <string name="format_bold">Bold</string>

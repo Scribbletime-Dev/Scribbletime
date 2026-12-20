@@ -22,6 +22,14 @@ android {
     }
 
     signingConfigs {
+        // Shared debug key, committed on purpose (debug only, public passwords): every debug build,
+        // local or from GitHub Actions, has the same signature, so it installs over the previous one.
+        getByName("debug") {
+            storeFile = file("debug.keystore")
+            storePassword = "android"
+            keyAlias = "androiddebugkey"
+            keyPassword = "android"
+        }
         if (releaseKeystore != null) {
             create("release") {
                 storeFile = file(releaseKeystore)

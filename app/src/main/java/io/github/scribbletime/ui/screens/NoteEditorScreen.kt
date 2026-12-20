@@ -1,6 +1,14 @@
 package io.github.scribbletime.ui.screens
 
 import android.app.TimePickerDialog
+import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.RowScope
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.material3.InputChip
+import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.rememberModalBottomSheetState
+import androidx.compose.ui.platform.LocalConfiguration
+import io.github.scribbletime.ui.theme.paper
 import android.text.format.DateFormat
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.PickVisualMediaRequest
@@ -272,6 +280,8 @@ private fun NoteEditor(vm: DiaryViewModel, editor: NoteEditorState, preview: Boo
     var photos by editor::photos
     val loaded = editor.loaded
     var showNewTag by remember { mutableStateOf(false) }
+    var showMoods by remember { mutableStateOf(false) }
+    var showTags by remember { mutableStateOf(false) }
     var viewing by remember { mutableStateOf<String?>(null) }
     val scope = rememberCoroutineScope()
     val allTags by vm.allTags.collectAsStateWithLifecycle()
@@ -290,88 +300,40 @@ private fun NoteEditor(vm: DiaryViewModel, editor: NoteEditorState, preview: Boo
     val templateBodies = stringArrayResource(R.array.template_bodies)
 
     Column(modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
-        // Mood
-        Row(
+        // Mood, tags and photo in one compact row; the choices open in sheets.
+        FlowRow(
             Modifier
                 .fillMaxWidth()
-                .horizontalScroll(rememberScrollState())
                 .padding(horizontal = 16.dp, vertical = 4.dp),
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-        ) {
-            Mood.values().forEach { m ->
-                FilterChip(
-                    selected = mood == m.value,
-                    onClick = { mood = if (mood == m.value) 0 else m.value },
-                    label = { Text(stringResource(m.label)) },
-                    leadingIcon = { MoodDot(m.color) },
-                    enabled = loaded,
-                )
-            }
-        }
-
-        // Tags
-        FlowRow(
-            Modifier.padding(horizontal = 16.dp),
             horizontalArrangement = Arrangement.spacedBy(6.dp),
+            verticalArrangement = Arrangement.Center,
         ) {
-            (allTags + tags).distinct().forEach { tag ->
-                FilterChip(
-                    selected = tag in tags,
-                    onClick = { tags = if (tag in tags) tags - tag else tags + tag },
+            val chosen = Mood.of(mood)
+            AssistChip(
+                onClick = { showMoods = true },
+                label = { Text(if (chosen != null) stringResource(chosen.label) else stringResource(R.string.select_mood)) },
+                leadingIcon = { if (chosen != null) MoodDot(chosen.color) },
+                enabled = loaded,
+            )
+            tags.forEach { tag ->
+                InputChip(
+                    selected = true,
+                    onClick = { tags = tags - tag },
                     label = { Text(tag) },
+                    trailingIcon = {
+                        Icon(Icons.Filled.Close, stringResource(R.string.remove_tag, tag), Modifier.size(16.dp))
+                    },
                     enabled = loaded,
                 )
             }
             AssistChip(
-                onClick = { showNewTag = true },
-                label = { Text(stringResource(R.string.new_tag)) },
+                onClick = { showTags = true },
+                label = { Text(stringResource(R.string.add_tag)) },
                 enabled = loaded,
             )
-        }
-
-        // Photos
-        Row(
-            Modifier
-                .fillMaxWidth()
-                .horizontalScroll(rememberScrollState())
-                .padding(horizontal = 16.dp, vertical = 8.dp),
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-        ) {
-            photos.forEach { name ->
-                Box {
-                    PhotoImage(
-                        vm.photoFile(name),
-                        maxPx = 320,
-                        modifier = Modifier
-                            .size(88.dp)
-                            .clip(RoundedCornerShape(12.dp))
-                            .clickable { viewing = name },
-                    )
-                    IconButton(
-                        onClick = {
-                            photos = photos - name
-                            vm.deletePhoto(name)
-                        },
-                        modifier = Modifier
-                            .align(Alignment.TopEnd)
-                            .padding(2.dp)
-                            .size(28.dp)
-                            .clip(CircleShape)
-                            .background(Color.Black.copy(alpha = 0.55f)),
-                    ) {
-                        Icon(Icons.Filled.Close, stringResource(R.string.remove_photo), tint = Color.White, modifier = Modifier.size(16.dp))
-                    }
-                }
-            }
-            Box(
-                Modifier
-                    .size(88.dp)
-                    .clip(RoundedCornerShape(12.dp))
-                    .background(MaterialTheme.colorScheme.surfaceVariant)
-                    .clickable(enabled = loaded) {
-                        pickPhotos.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
-                    },
-                contentAlignment = Alignment.Center,
+            IconButton(
+                onClick = { pickPhotos.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) },
+                enabled = loaded,
             ) {
                 Icon(Icons.Filled.AddPhotoAlternate, stringResource(R.string.add_photo))
             }
@@ -428,6 +390,43 @@ private fun NoteEditor(vm: DiaryViewModel, editor: NoteEditorState, preview: Boo
                 placeholder = stringResource(R.string.editor_placeholder),
             )
         }
+        // Photos, below the text
+        if (photos.isNotEmpty()) {
+            Row(
+                Modifier
+                    .fillMaxWidth()
+                    .horizontalScroll(rememberScrollState())
+                    .padding(horizontal = 16.dp, vertical = 8.dp),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                photos.forEach { name ->
+                    Box {
+                        PhotoImage(
+                            vm.photoFile(name),
+                            maxPx = 320,
+                            modifier = Modifier
+                                .size(88.dp)
+                                .clip(RoundedCornerShape(12.dp))
+                                .clickable { viewing = name },
+                        )
+                        IconButton(
+                            onClick = {
+                                photos = photos - name
+                                vm.deletePhoto(name)
+                            },
+                            modifier = Modifier
+                                .align(Alignment.TopEnd)
+                                .padding(2.dp)
+                                .size(28.dp)
+                                .clip(CircleShape)
+                                .background(Color.Black.copy(alpha = 0.55f)),
+                        ) {
+                            Icon(Icons.Filled.Close, stringResource(R.string.remove_photo), tint = Color.White, modifier = Modifier.size(16.dp))
+                        }
+                    }
+                }
+            }
+        }
         Text(
             if (editor.isDirty) stringResource(R.string.saving) else if (loaded) stringResource(R.string.saved) else "",
             style = MaterialTheme.typography.labelSmall,
@@ -435,6 +434,47 @@ private fun NoteEditor(vm: DiaryViewModel, editor: NoteEditorState, preview: Boo
             modifier = Modifier.padding(horizontal = 20.dp),
         )
 
+    }
+
+    if (showMoods) {
+        PaperSheet(onDismiss = { showMoods = false }) {
+            SheetTitle(stringResource(R.string.select_mood))
+            Mood.values().forEach { m ->
+                SheetRow(selected = mood == m.value, onClick = { mood = m.value; showMoods = false }) {
+                    MoodDot(m.color)
+                    Text(stringResource(m.label), style = MaterialTheme.typography.bodyLarge, modifier = Modifier.padding(start = 12.dp))
+                }
+            }
+            if (mood != 0) {
+                SheetRow(selected = false, onClick = { mood = 0; showMoods = false }) {
+                    Text(
+                        stringResource(R.string.no_mood),
+                        style = MaterialTheme.typography.bodyLarge,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.padding(start = 24.dp),
+                    )
+                }
+            }
+        }
+    }
+
+    if (showTags) {
+        PaperSheet(onDismiss = { showTags = false }) {
+            SheetTitle(stringResource(R.string.tags))
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                (allTags + tags).distinct().forEach { tag ->
+                    FilterChip(
+                        selected = tag in tags,
+                        onClick = { tags = if (tag in tags) tags - tag else tags + tag },
+                        label = { Text(tag) },
+                    )
+                }
+                AssistChip(onClick = { showNewTag = true }, label = { Text(stringResource(R.string.new_tag)) })
+            }
+            Row(Modifier.fillMaxWidth().padding(top = 8.dp), horizontalArrangement = Arrangement.End) {
+                TextButton(onClick = { showTags = false }) { Text(stringResource(R.string.done)) }
+            }
+        }
     }
 
     if (showNewTag) {
@@ -469,6 +509,58 @@ private fun NoteEditor(vm: DiaryViewModel, editor: NoteEditorState, preview: Boo
             }
         }
     }
+}
+
+/** A bottom sheet on paper, like the filter sheet in Entries. */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun PaperSheet(onDismiss: () -> Unit, content: @Composable ColumnScope.() -> Unit) {
+    val v = LocalVintage.current
+    ModalBottomSheet(
+        onDismissRequest = onDismiss,
+        sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
+        containerColor = Color.Transparent,
+        dragHandle = null,
+    ) {
+        Column(
+            Modifier
+                .fillMaxWidth()
+                .clip(RoundedCornerShape(topStart = 16.dp, topEnd = 16.dp))
+                .paper()
+                .padding(horizontal = 20.dp)
+                .navigationBarsPadding()
+                .padding(bottom = 12.dp),
+        ) {
+            Box(
+                Modifier
+                    .padding(top = 10.dp)
+                    .size(width = 40.dp, height = 4.dp)
+                    .background(v.line, RoundedCornerShape(2.dp))
+                    .align(Alignment.CenterHorizontally),
+            )
+            content()
+        }
+    }
+}
+
+@Composable
+private fun SheetTitle(text: String) {
+    Text(text, style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(top = 16.dp, bottom = 8.dp))
+}
+
+@Composable
+private fun SheetRow(selected: Boolean, onClick: () -> Unit, content: @Composable RowScope.() -> Unit) {
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .heightIn(min = 52.dp)
+            .clip(RoundedCornerShape(8.dp))
+            .background(if (selected) LocalVintage.current.wax.copy(alpha = 0.10f) else Color.Transparent)
+            .clickable(onClick = onClick)
+            .padding(horizontal = 12.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        content = content,
+    )
 }
 
 @Composable
@@ -542,7 +634,7 @@ private fun RuledTextField(
         keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences),
         modifier = Modifier
             .fillMaxWidth()
-            .heightIn(min = 280.dp)
+            .heightIn(min = (LocalConfiguration.current.screenHeightDp * 0.6f).dp)
             .drawBehind {
                 val w = 1.dp.toPx()
                 val topPx = top.toPx()
