@@ -1,6 +1,6 @@
 # Scribbletime: handover
 
-*Status on 20 December 2026. Read this first when continuing in VS Code (also useful as context for Claude Code).*
+*Status on 20 December 2026 (end of the first device-testing session). Read this first when continuing in VS Code (also useful as context for Claude Code).*
 
 ## In one paragraph
 
@@ -146,7 +146,8 @@ Text on a mood circle is `#FBF3DE`.
   - One summary line (count, average mood, thin colour bar).
   - Notes **grouped under one date heading per day**.
 - **Notes in lists**: dated passages separated by dashed lines (not cards); photos look like small pasted prints.
-- **Day timeline / editor / insights / settings**: as in the demo.
+- **Note editor** (changed on request, 20 Dec 2026): one compact row under the top bar with **Select mood** (opens a sheet with the five moods and "No mood"; the button then shows the chosen mood), the chosen tags as removable chips, **+ Add tag** (opens a sheet with all tags and **+ Tag** for a custom one) and a photo button. The ruled writing area starts right below (at least 60 % of the screen height); photos are shown below the text. Possible next step: move the photo button to the bottom as well.
+- **Day timeline / insights / settings**: as in the demo.
 
 ---
 
@@ -184,7 +185,12 @@ scribbletime/
 ## 5. Next steps, in order
 
 1. ~~**Push** to GitHub and check that Actions is green.~~ Done 20 Dec 2026 (`Scribbletime-Dev/Scribbletime`).
-2. **Install and test on your phone** (checklist below). Get the APK from the latest Actions run, or install over USB.
+2. **Install and test on your phone** (checklist below). **In progress since 20 Dec 2026**: the maintainer is using the app for a few days and will come back with tweaks.
+   - Test phone: Samsung Galaxy S10 (SM-G973F), Android 12, USB debugging on.
+   - Install loop on the Windows PC (no Android SDK yet, so CI builds the APK): push → wait for the Actions run → `gh run download <run-id> -R Scribbletime-Dev/Scribbletime -n scribbletime-debug-apk` (**always pass the run id**, otherwise gh may fetch an older build) → `adb install -r app-debug.apk`.
+   - Tools on that PC: adb in `%LOCALAPPDATA%\Android\Sdk\platform-tools`, portable JDK 17 in `%LOCALAPPDATA%\Programs\jdk17`. Installing the Android SDK (Android Studio) would allow local builds.
+   - Play Protect blocks the APK when opened from Files ("App geblokkeerd"); tap **Toch installeren**, or install over USB.
+   - Fixed after the first device run: dark text in dark mode (default content colour is now the ink colour), light theme by default, live language preview on the first-launch screen, year in pixels as dots with ring for empty days, default tags translated, note editor redesigned (see section 3, "Note editor").
 3. **Check the design on the phone** against `design/scribbletime-demo.html` (grain strength, circle sizes, today's ring, fonts, dark mode) and tweak.
 4. **App icon** (the current one is a placeholder) and screenshots.
 5. **Release prep**: create a signing keystore (README → "Signed releases"), add the four repository secrets, tag `v0.1.0`. Optionally submit to **F-Droid** (the build already leaves out Google's dependency blob).
