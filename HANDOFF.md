@@ -6,7 +6,7 @@
 
 Scribbletime (working name) is a free, open-source, **offline** diary app for Android. You can write any number of notes per day, each with its own time, mood, tags and photos, and use filters and insights to spot patterns. The full feature set is written in Kotlin/Jetpack Compose, **including the approved light-vintage design** (colours, bundled fonts with a font picker, paper grain, the simplified calendar and Entries screens).
 
-**Build status (20 Dec 2026):** the project **compiles** (debug and shrunk release build), and **all 17 unit tests pass**. Package ID: **`io.github.scribbletime`** (repository: `ScribbleTime-Dev/Scribbletime`, see section 1). The built app has **no internet permission**. It has **not yet been run on a phone**, so on-device behaviour and the exact look still need checking.
+**Build status (20 Dec 2026):** the project **compiles** (debug and shrunk release build), and **all 17 unit tests pass**. Package ID: **`io.github.scribbletime`** (repository: `Scribbletime-Dev/Scribbletime`, see section 1). The built app has **no internet permission**. It has **not yet been run on a phone**, so on-device behaviour and the exact look still need checking.
 
 ---
 
@@ -14,14 +14,14 @@ Scribbletime (working name) is a free, open-source, **offline** diary app for An
 
 ### Repository and test builds
 
-**Done (20 Dec 2026):** the project is pushed to **https://github.com/ScribbleTime-Dev/Scribbletime** (branch `main`) and the first GitHub Actions run is green.
+**Done (20 Dec 2026):** the project is pushed to **https://github.com/Scribbletime-Dev/Scribbletime** (branch `main`) and the first GitHub Actions run is green.
 
-- **Account:** `ScribbleTime-Dev` is the project's own GitHub user account. Use only this account for Scribbletime.
+- **Account:** `Scribbletime-Dev` is the project's own GitHub user account. Use only this account for Scribbletime.
 - **Local git setup** (stored in `.git/config`, so other projects are not affected):
-  - commits are made as `Scribbletime authors <371590985+ScribbleTime-Dev@users.noreply.github.com>`;
-  - `credential.https://github.com.username = ScribbleTime-Dev` and the remote URL `https://ScribbleTime-Dev@github.com/ScribbleTime-Dev/Scribbletime.git` make Git Credential Manager push as that account.
+  - commits are made as `Scribbletime authors <371590985+Scribbletime-Dev@users.noreply.github.com>`;
+  - `credential.https://github.com.username = Scribbletime-Dev` and the remote URL `https://Scribbletime-Dev@github.com/Scribbletime-Dev/Scribbletime.git` make Git Credential Manager push as that account.
 - **Not in the repo** (see `.gitignore`): APK files, `Sounds/`, `Artwork/`, `Handoff/`.
-- **Organization:** none. An earlier `ScribbleTime` organization was deleted on 20 Dec 2026; decision: **the repository stays at `ScribbleTime-Dev/Scribbletime` for good** (mainly a personal app).
+- **Organization:** none. An earlier `ScribbleTime` organization was deleted on 20 Dec 2026; decision: **the repository stays at `Scribbletime-Dev/Scribbletime` for good** (mainly a personal app).
 - **Package ID** `io.github.scribbletime` stays. It does not match the account name; that only matters if F-Droid asks for proof of ownership, which can be handled then.
 - Actions runs the unit tests and builds a debug APK on every push to `main`: repository → **Actions** → latest run → download **scribbletime-debug-apk**, unzip, open `app-debug.apk` on the phone and allow installing from that source.
 - When committing from Windows, keep `gradlew` executable: `git update-index --chmod=+x gradlew`.
@@ -40,7 +40,7 @@ Scribbletime (working name) is a free, open-source, **offline** diary app for An
 
 ### Package ID
 
-Set to `io.github.scribbletime` (code under `app/src/main/java/io/github/scribbletime/`). Kept on purpose although the repository lives under `ScribbleTime-Dev` (see section 1). It can never change after the first public release.
+Set to `io.github.scribbletime` (code under `app/src/main/java/io/github/scribbletime/`). Kept on purpose although the repository lives under `Scribbletime-Dev` (see section 1). It can never change after the first public release.
 
 ---
 
@@ -182,7 +182,7 @@ scribbletime/
 
 ## 5. Next steps, in order
 
-1. ~~**Push** to GitHub and check that Actions is green.~~ Done 20 Dec 2026 (`ScribbleTime-Dev/Scribbletime`).
+1. ~~**Push** to GitHub and check that Actions is green.~~ Done 20 Dec 2026 (`Scribbletime-Dev/Scribbletime`).
 2. **Install and test on your phone** (checklist below). Get the APK from the latest Actions run, or install over USB.
 3. **Check the design on the phone** against `design/scribbletime-demo.html` (grain strength, circle sizes, today's ring, fonts, dark mode) and tweak.
 4. **App icon** (the current one is a placeholder) and screenshots.
@@ -230,4 +230,4 @@ scribbletime/
 | Reminder | Expanded notification with mood buttons, Write note, 1-hour snooze |
 | Default tags | Includes **Partner** |
 | Name | Scribbletime (working name) |
-| Brand | Own brand, separate from the maintainer's other projects (never mention them in the repo); GitHub account **ScribbleTime-Dev**, repository stays there (no organization); package ID `io.github.scribbletime`; license "The Scribbletime authors" |
+| Brand | Own brand, separate from the maintainer's other projects (never mention them in the repo); GitHub account **Scribbletime-Dev**, repository stays there (no organization); package ID `io.github.scribbletime`; license "The Scribbletime authors" |
