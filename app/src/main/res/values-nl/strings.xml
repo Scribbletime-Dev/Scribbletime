@@ -1,0 +1,195 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Tabs -->
+    <string name="tab_calendar">Kalender</string>
+    <string name="tab_entries">Notities</string>
+    <string name="tab_insights">Inzichten</string>
+    <string name="tab_settings">Instellingen</string>
+
+    <!-- Moods -->
+    <string name="mood_awful">Vreselijk</string>
+    <string name="mood_bad">Slecht</string>
+    <string name="mood_okay">Oké</string>
+    <string name="mood_good">Goed</string>
+    <string name="mood_great">Top</string>
+
+    <!-- Common -->
+    <string name="ok">OK</string>
+    <string name="cancel">Annuleren</string>
+    <string name="delete">Verwijderen</string>
+    <string name="rename">Hernoemen</string>
+    <string name="back">Terug</string>
+    <string name="clear">Wissen</string>
+
+    <!-- Calendar -->
+    <string name="today">Vandaag</string>
+    <string name="today_empty">Nog niets geschreven. Tik om te beginnen.</string>
+    <string name="previous_month">Vorige maand</string>
+    <string name="next_month">Volgende maand</string>
+    <string name="month_summary">%1$d notities deze maand</string>
+    <string name="on_this_day">Op deze dag</string>
+
+    <!-- Editor -->
+    <string name="previous_day">Vorige dag</string>
+    <string name="next_day">Volgende dag</string>
+    <string name="editor_placeholder">Hoe was je dag?</string>
+    <string name="saved">Opgeslagen</string>
+    <string name="saving">Opslaan…</string>
+    <string name="preview">Voorbeeld</string>
+    <string name="edit">Bewerken</string>
+    <string name="new_tag">+ Tag</string>
+    <string name="add_photo">Foto toevoegen</string>
+    <string name="remove_photo">Foto verwijderen</string>
+    <string name="format_bold">Vet</string>
+    <string name="format_italic">Cursief</string>
+    <string name="format_heading">Kop</string>
+    <string name="format_bullet">Opsomming</string>
+    <string name="format_task">Checklist</string>
+    <string name="prompt">Schrijfvraag</string>
+    <string name="template">Sjabloon</string>
+
+    <!-- Day / notes -->
+    <string name="add_note">Notitie</string>
+    <string name="notes_count">%1$d notities</string>
+    <string name="day_empty">Nog geen notities op deze dag. Tik op Notitie om er een toe te voegen.</string>
+    <string name="delete_note">Notitie verwijderen</string>
+    <string name="delete_note_confirm">Deze notitie en de foto\'s worden definitief verwijderd.</string>
+    <string name="time">Tijd</string>
+
+    <!-- Entries / filter -->
+    <string name="search_hint">Zoek in je notities</string>
+    <string name="clear_filter">Filter wissen</string>
+    <string name="showing_n_of_m">%1$d van %2$d notities</string>
+    <string name="average_mood">Gemiddelde stemming %1$s</string>
+    <string name="no_entries">Nog geen notities. Schrijf je eerste via de kalender.</string>
+    <string name="no_matches">Geen notities voor dit filter.</string>
+    <string name="filter_active">Patronen voor je gefilterde notities</string>
+    <string name="period_all">Alles</string>
+    <string name="period_week">7 dagen</string>
+    <string name="period_month">30 dagen</string>
+    <string name="period_quarter">3 maanden</string>
+    <string name="period_year">Jaar</string>
+
+    <!-- Insights -->
+    <string name="stat_entries">notities</string>
+    <string name="stat_streak">dagen op rij</string>
+    <string name="stat_longest">langste reeks</string>
+    <string name="stat_avg">gem. stemming</string>
+    <string name="section_distribution">Verdeling van stemmingen</string>
+    <string name="section_weekday">Gemiddelde stemming per weekdag</string>
+    <string name="section_tags">Stemming per tag</string>
+    <string name="section_year">Jaar in pixels</string>
+    <string name="section_last_days">Afgelopen 30 dagen</string>
+    <string name="section_better_words">Woorden op betere dagen</string>
+    <string name="section_tough_words">Woorden op zwaardere dagen</string>
+    <string name="word_in_n">in %1$d notities</string>
+    <string name="words_hint">Geef meer notities een stemming om te zien welke woorden op je betere en zwaardere dagen voorkomen.</string>
+    <string name="previous_year">Vorig jaar</string>
+    <string name="next_year">Volgend jaar</string>
+
+    <!-- Settings: appearance -->
+    <string name="appearance">Weergave</string>
+    <string name="theme">Thema</string>
+    <string name="theme_system">Systeem</string>
+    <string name="theme_light">Licht</string>
+    <string name="theme_dark">Donker</string>
+    <string name="dynamic_color">Achtergrondkleuren</string>
+    <string name="dynamic_color_desc">Pas de kleuren van de app aan je achtergrond aan</string>
+
+    <!-- Settings: reminder -->
+    <string name="reminder">Herinnering</string>
+    <string name="daily_reminder">Dagelijkse herinnering</string>
+    <string name="daily_reminder_desc">Een seintje als je vandaag nog niets hebt geschreven</string>
+    <string name="reminder_time">Tijd</string>
+    <string name="notifications_denied">Meldingen staan uit voor Scribbletime. Zet ze aan in de Android-instellingen om herinneringen te krijgen.</string>
+    <string name="reminder_channel">Dagelijkse herinnering</string>
+    <string name="reminder_title">Hoe was je dag?</string>
+    <string name="reminder_text">Neem even een minuut voor je notitie van vandaag.</string>
+
+    <!-- Settings: privacy -->
+    <string name="privacy">Privacy</string>
+    <string name="app_lock">App-slot</string>
+    <string name="app_lock_desc">Ontgrendel met vingerafdruk, gezicht of de pincode van je telefoon. Verbergt de app ook in screenshots en in het overzicht van recente apps.</string>
+    <string name="app_lock_unavailable">Stel eerst een schermvergrendeling in op je telefoon</string>
+    <string name="unlock">Ontgrendelen</string>
+    <string name="unlock_title">Scribbletime ontgrendelen</string>
+    <string name="locked_text">Je dagboek is vergrendeld</string>
+
+    <!-- Settings: tags -->
+    <string name="tags">Tags</string>
+    <string name="manage_tags">Tags beheren</string>
+    <string name="move_up">Omhoog</string>
+    <string name="move_down">Omlaag</string>
+    <string name="tags_help">Tags zijn activiteiten of thema\'s die je per dag kunt aanvinken, zoals Werk of Sport. Inzichten tonen je gemiddelde stemming per tag.</string>
+    <string name="delete_tag_title">\"%1$s\" verwijderen?</string>
+    <string name="delete_tag_text">De tag wordt van %1$d notities gehaald. De notities zelf blijven bestaan.</string>
+
+    <!-- Settings: backup -->
+    <string name="backup">Back-up</string>
+    <string name="export_backup">Back-up exporteren</string>
+    <string name="export_backup_desc">Alle notities en foto\'s in één ZIP-bestand</string>
+    <string name="import_backup">Back-up importeren</string>
+    <string name="import_backup_desc">Voeg een Scribbletime ZIP- of JSON-back-up samen</string>
+    <string name="backup_folder">Back-upmap</string>
+    <string name="backup_folder_desc">Kies een map voor automatische back-ups</string>
+    <string name="auto_backup">Automatische dagelijkse back-up</string>
+    <string name="auto_backup_desc">Bewaart de laatste 14 back-ups in de gekozen map</string>
+    <string name="backup_now">Nu back-up maken</string>
+    <string name="backup_written">%1$s opgeslagen</string>
+    <string name="exported">Export opgeslagen</string>
+    <string name="imported_n">%1$d notities geïmporteerd</string>
+
+    <!-- Settings: export / import -->
+    <string name="export">Exporteren</string>
+    <string name="export_filtered_note">Exports gebruiken je huidige filter uit het tabblad Notities.</string>
+    <string name="export_pdf">Exporteren als PDF</string>
+    <string name="export_markdown">Exporteren als Markdown</string>
+    <string name="import_other">Importeren uit andere apps</string>
+    <string name="import_daylio">Importeren uit Daylio</string>
+    <string name="import_daylio_desc">CSV-export van Daylio. Activiteiten worden tags; dagen die je al hebt worden overgeslagen.</string>
+    <string name="daylio_imported">%1$d dagen geïmporteerd, %2$d overgeslagen</string>
+
+    <!-- Settings: misc -->
+    <string name="action_failed">Dat lukte niet: %1$s</string>
+    <string name="danger_zone">Gevarenzone</string>
+    <string name="delete_all">Alle notities verwijderen</string>
+    <string name="delete_all_confirm">Hiermee verwijder je alle notities en foto\'s op dit toestel definitief. Exporteer eerst een back-up als je ze wilt bewaren.</string>
+    <string name="deleted_all">Alle notities verwijderd</string>
+    <string name="about">Over</string>
+    <string name="privacy_note">Scribbletime werkt volledig offline. De app heeft geen internettoegang, dus je notities blijven op dit toestel tenzij je ze exporteert.</string>
+    <string name="version">Versie %1$s · open source (MIT)</string>
+
+    <!-- Widget -->
+    <string name="widget_name">Vandaag</string>
+    <string name="widget_description">Stemming en notitie van vandaag</string>
+    <string name="widget_empty">Tik om je notitie van vandaag te schrijven</string>
+
+    <!-- Notification actions and language -->
+    <string name="reminder_quick_text">Tik op een stemming om die vast te leggen, of schrijf een notitie.</string>
+    <string name="write_note">Notitie schrijven</string>
+    <string name="snooze_hour">Over 1 uur herinneren</string>
+    <string name="language">Taal</string>
+    <string name="language_system">Taal van de telefoon</string>
+    <string name="welcome_text">Je eigen offline dagboek. Kies eerst een taal.</string>
+    <string name="choose_language">Taal</string>
+    <string name="continue_button">Doorgaan</string>
+    <string name="language_later">Je kunt dit altijd wijzigen in Instellingen.</string>
+
+    <!-- Vintage design: filters sheet, fonts, text size -->
+    <string name="filters">Filters</string>
+    <string name="remove_filter">Filter verwijderen</string>
+    <string name="period">Periode</string>
+    <string name="mood_heading">Stemming</string>
+    <string name="show_n_notes">Toon %1$d notities</string>
+    <string name="font">Lettertype</string>
+    <string name="font_clear">Helder</string>
+    <string name="font_classic">Klassiek</string>
+    <string name="font_handwriting">Handschrift</string>
+    <string name="font_typewriter">Typemachine</string>
+    <string name="font_modern">Modern</string>
+    <string name="font_preview">Vandaag liep ik langs de rivier.</string>
+    <string name="text_size">Tekstgrootte</string>
+    <string name="size_small">Klein</string>
+    <string name="size_medium">Normaal</string>
+    <string name="size_large">Groot</string>
+</resources>

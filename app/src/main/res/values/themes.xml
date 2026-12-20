@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- AppCompat parent so the fingerprint dialog on older Android versions is styled correctly.
+         All app UI is Compose and uses ScribbletimeTheme. -->
+    <style name="Theme.Scribbletime" parent="Theme.AppCompat.DayNight.NoActionBar" />
+</resources>

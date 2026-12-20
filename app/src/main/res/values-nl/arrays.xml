@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="prompts">
+        <item>Waar moest je vandaag om lachen?</item>
+        <item>Noem drie dingen waar je dankbaar voor bent.</item>
+        <item>Wat kostte je vandaag energie, en wat gaf je energie?</item>
+        <item>Wat heb je vandaag geleerd?</item>
+        <item>Wat zou je anders doen als je vandaag over mocht doen?</item>
+        <item>Met wie was je vandaag, en hoe voelde dat?</item>
+        <item>Wat speelt er nu in je hoofd?</item>
+        <item>Waar kijk je naar uit?</item>
+        <item>Wat was het moeilijkste moment van de dag?</item>
+        <item>Wat deed je vandaag alleen voor jezelf?</item>
+        <item>Op welk klein succes ben je trots?</item>
+        <item>Waar maak je je zorgen over, en wat heb je daarvan echt in de hand?</item>
+        <item>Beschrijf één moment van vandaag tot in detail.</item>
+        <item>Wat wil je over een jaar nog weten van vandaag?</item>
+        <item>Hoe heb je vandaag voor je lichaam gezorgd?</item>
+        <item>Wat zou morgen een goede dag maken?</item>
+        <item>Wat viel je vandaag op dat je meestal over het hoofd ziet?</item>
+        <item>Wat schuif je voor je uit?</item>
+        <item>Wie zou wel een berichtje van je kunnen gebruiken?</item>
+        <item>Als vandaag een titel had, wat zou het zijn?</item>
+    </string-array>
+
+    <string-array name="template_names">
+        <item>Dankbaarheid</item>
+        <item>Dagreview</item>
+        <item>Drie goede dingen</item>
+        <item>Ochtendpagina\'s</item>
+    </string-array>
+    <string-array name="template_bodies">
+        <item>## Dankbaar voor\n- \n- \n- \n</item>
+        <item>## Wat ging goed\n- \n## Wat kan beter\n- \n## Morgen wil ik\n- [ ] \n</item>
+        <item>## Drie goede dingen\n1. \n2. \n3. \n</item>
+        <item>## Ochtendpagina\'s\nSchrijf vijf minuten zonder te stoppen.\n\n</item>
+    </string-array>
+</resources>

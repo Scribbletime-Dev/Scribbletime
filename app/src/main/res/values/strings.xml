@@ -1,0 +1,197 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">Scribbletime</string>
+
+    <!-- Tabs -->
+    <string name="tab_calendar">Calendar</string>
+    <string name="tab_entries">Entries</string>
+    <string name="tab_insights">Insights</string>
+    <string name="tab_settings">Settings</string>
+
+    <!-- Moods -->
+    <string name="mood_awful">Awful</string>
+    <string name="mood_bad">Bad</string>
+    <string name="mood_okay">Okay</string>
+    <string name="mood_good">Good</string>
+    <string name="mood_great">Great</string>
+
+    <!-- Common -->
+    <string name="ok">OK</string>
+    <string name="cancel">Cancel</string>
+    <string name="delete">Delete</string>
+    <string name="rename">Rename</string>
+    <string name="back">Back</string>
+    <string name="clear">Clear</string>
+
+    <!-- Calendar -->
+    <string name="today">Today</string>
+    <string name="today_empty">Nothing written yet. Tap to start.</string>
+    <string name="previous_month">Previous month</string>
+    <string name="next_month">Next month</string>
+    <string name="month_summary">%1$d notes this month</string>
+    <string name="on_this_day">On this day</string>
+
+    <!-- Editor -->
+    <string name="previous_day">Previous day</string>
+    <string name="next_day">Next day</string>
+    <string name="editor_placeholder">How was your day?</string>
+    <string name="saved">Saved</string>
+    <string name="saving">Saving…</string>
+    <string name="preview">Preview</string>
+    <string name="edit">Edit</string>
+    <string name="new_tag">+ Tag</string>
+    <string name="add_photo">Add photo</string>
+    <string name="remove_photo">Remove photo</string>
+    <string name="format_bold">Bold</string>
+    <string name="format_italic">Italic</string>
+    <string name="format_heading">Heading</string>
+    <string name="format_bullet">Bullet list</string>
+    <string name="format_task">Checklist</string>
+    <string name="prompt">Writing prompt</string>
+    <string name="template">Template</string>
+
+    <!-- Day / notes -->
+    <string name="add_note">Note</string>
+    <string name="notes_count">%1$d notes</string>
+    <string name="day_empty">No notes for this day yet. Tap Note to add one.</string>
+    <string name="delete_note">Delete note</string>
+    <string name="delete_note_confirm">This note and its photos are deleted permanently.</string>
+    <string name="time">Time</string>
+
+    <!-- Entries / filter -->
+    <string name="search_hint">Search your entries</string>
+    <string name="clear_filter">Clear filter</string>
+    <string name="showing_n_of_m">Showing %1$d of %2$d notes</string>
+    <string name="average_mood">Average mood %1$s</string>
+    <string name="no_entries">No notes yet. Write your first one from the calendar.</string>
+    <string name="no_matches">No notes match this filter.</string>
+    <string name="filter_active">Patterns for your filtered entries</string>
+    <string name="period_all">All time</string>
+    <string name="period_week">7 days</string>
+    <string name="period_month">30 days</string>
+    <string name="period_quarter">3 months</string>
+    <string name="period_year">Year</string>
+
+    <!-- Insights -->
+    <string name="stat_entries">notes</string>
+    <string name="stat_streak">day streak</string>
+    <string name="stat_longest">longest streak</string>
+    <string name="stat_avg">average mood</string>
+    <string name="section_distribution">Mood distribution</string>
+    <string name="section_weekday">Average mood by weekday</string>
+    <string name="section_tags">Mood by tag</string>
+    <string name="section_year">Year in pixels</string>
+    <string name="section_last_days">Last 30 days</string>
+    <string name="section_better_words">Words on better days</string>
+    <string name="section_tough_words">Words on tougher days</string>
+    <string name="word_in_n">in %1$d notes</string>
+    <string name="words_hint">Add a mood to more entries to see which words show up on your better and tougher days.</string>
+    <string name="previous_year">Previous year</string>
+    <string name="next_year">Next year</string>
+
+    <!-- Settings: appearance -->
+    <string name="appearance">Appearance</string>
+    <string name="theme">Theme</string>
+    <string name="theme_system">System</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+    <string name="dynamic_color">Wallpaper colours</string>
+    <string name="dynamic_color_desc">Match the app colours to your wallpaper</string>
+
+    <!-- Settings: reminder -->
+    <string name="reminder">Reminder</string>
+    <string name="daily_reminder">Daily reminder</string>
+    <string name="daily_reminder_desc">A nudge if you haven\'t written yet today</string>
+    <string name="reminder_time">Time</string>
+    <string name="notifications_denied">Notifications are off for Scribbletime. Turn them on in Android settings to get reminders.</string>
+    <string name="reminder_channel">Daily reminder</string>
+    <string name="reminder_title">How was your day?</string>
+    <string name="reminder_text">Take a minute to write today\'s note.</string>
+
+    <!-- Settings: privacy -->
+    <string name="privacy">Privacy</string>
+    <string name="app_lock">App lock</string>
+    <string name="app_lock_desc">Unlock with fingerprint, face or your phone\'s PIN. Also hides the app from screenshots and the recent-apps screen.</string>
+    <string name="app_lock_unavailable">Set up a screen lock on your phone first</string>
+    <string name="unlock">Unlock</string>
+    <string name="unlock_title">Unlock Scribbletime</string>
+    <string name="locked_text">Your diary is locked</string>
+
+    <!-- Settings: tags -->
+    <string name="tags">Tags</string>
+    <string name="manage_tags">Manage tags</string>
+    <string name="move_up">Move up</string>
+    <string name="move_down">Move down</string>
+    <string name="tags_help">Tags are activities or themes you can tick for a day, like Work or Sport. Insights show your average mood per tag.</string>
+    <string name="delete_tag_title">Delete \"%1$s\"?</string>
+    <string name="delete_tag_text">The tag is removed from %1$d entries. The entries themselves stay.</string>
+
+    <!-- Settings: backup -->
+    <string name="backup">Backup</string>
+    <string name="export_backup">Export backup</string>
+    <string name="export_backup_desc">All entries and photos in one ZIP file</string>
+    <string name="import_backup">Import backup</string>
+    <string name="import_backup_desc">Merge a Scribbletime ZIP or JSON backup</string>
+    <string name="backup_folder">Backup folder</string>
+    <string name="backup_folder_desc">Choose a folder for automatic backups</string>
+    <string name="auto_backup">Automatic daily backup</string>
+    <string name="auto_backup_desc">Keeps the last 14 backups in the chosen folder</string>
+    <string name="backup_now">Back up now</string>
+    <string name="backup_written">Saved %1$s</string>
+    <string name="exported">Export saved</string>
+    <string name="imported_n">Imported %1$d entries</string>
+
+    <!-- Settings: export / import -->
+    <string name="export">Export</string>
+    <string name="export_filtered_note">Exports use your current filter from the Entries tab.</string>
+    <string name="export_pdf">Export as PDF</string>
+    <string name="export_markdown">Export as Markdown</string>
+    <string name="import_other">Import from other apps</string>
+    <string name="import_daylio">Import from Daylio</string>
+    <string name="import_daylio_desc">Daylio CSV export. Activities become tags; days you already have are skipped.</string>
+    <string name="daylio_imported">Imported %1$d days, skipped %2$d</string>
+
+    <!-- Settings: misc -->
+    <string name="action_failed">That didn\'t work: %1$s</string>
+    <string name="danger_zone">Danger zone</string>
+    <string name="delete_all">Delete all entries</string>
+    <string name="delete_all_confirm">This permanently deletes every entry and photo on this device. Export a backup first if you want to keep them.</string>
+    <string name="deleted_all">All entries deleted</string>
+    <string name="about">About</string>
+    <string name="privacy_note">Scribbletime works fully offline. It has no internet permission, so your entries stay on this device unless you export them.</string>
+    <string name="version">Version %1$s · open source (MIT)</string>
+
+    <!-- Widget -->
+    <string name="widget_name">Today</string>
+    <string name="widget_description">Today\'s mood and note</string>
+    <string name="widget_empty">Tap to write today\'s note</string>
+
+    <!-- Notification actions and language -->
+    <string name="reminder_quick_text">Tap a mood to log it, or write a note.</string>
+    <string name="write_note">Write note</string>
+    <string name="snooze_hour">Remind me in 1 hour</string>
+    <string name="language">Language</string>
+    <string name="language_system">Phone language</string>
+    <string name="welcome_text">Your private, offline diary. Let\'s start by choosing a language.</string>
+    <string name="choose_language">Language</string>
+    <string name="continue_button">Continue</string>
+    <string name="language_later">You can change this any time in Settings.</string>
+
+    <!-- Vintage design: filters sheet, fonts, text size -->
+    <string name="filters">Filters</string>
+    <string name="remove_filter">Remove filter</string>
+    <string name="period">Period</string>
+    <string name="mood_heading">Mood</string>
+    <string name="show_n_notes">Show %1$d notes</string>
+    <string name="font">Font</string>
+    <string name="font_clear">Clear</string>
+    <string name="font_classic">Classic</string>
+    <string name="font_handwriting">Handwriting</string>
+    <string name="font_typewriter">Typewriter</string>
+    <string name="font_modern">Modern</string>
+    <string name="font_preview">Today I walked along the river.</string>
+    <string name="text_size">Text size</string>
+    <string name="size_small">Small</string>
+    <string name="size_medium">Medium</string>
+    <string name="size_large">Large</string>
+</resources>

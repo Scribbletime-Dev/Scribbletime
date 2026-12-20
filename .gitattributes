@@ -1,0 +1,8 @@
+# Keep line endings right when committing from Windows:
+# the Linux build on GitHub needs LF in gradlew, Windows needs CRLF in .bat files.
+* text=auto
+gradlew text eol=lf
+*.sh text eol=lf
+*.bat text eol=crlf
+*.jar binary
+*.png binary

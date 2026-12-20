@@ -1,0 +1,35 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Build debug APK",
+      "type": "shell",
+      "command": "./gradlew assembleDebug",
+      "windows": { "command": ".\\gradlew.bat assembleDebug" },
+      "group": { "kind": "build", "isDefault": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "Install on phone (USB)",
+      "type": "shell",
+      "command": "./gradlew installDebug && adb shell am start -n io.github.scribbletime/.MainActivity",
+      "windows": { "command": ".\\gradlew.bat installDebug; adb shell am start -n io.github.scribbletime/.MainActivity" },
+      "problemMatcher": []
+    },
+    {
+      "label": "Run unit tests",
+      "type": "shell",
+      "command": "./gradlew testDebugUnitTest",
+      "windows": { "command": ".\\gradlew.bat testDebugUnitTest" },
+      "group": "test",
+      "problemMatcher": []
+    },
+    {
+      "label": "Clean",
+      "type": "shell",
+      "command": "./gradlew clean",
+      "windows": { "command": ".\\gradlew.bat clean" },
+      "problemMatcher": []
+    }
+  ]
+}

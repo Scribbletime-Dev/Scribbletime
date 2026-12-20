@@ -1,0 +1,237 @@
+# Scribbletime: handover
+
+*Status on 20 December 2026. Read this first when continuing in VS Code (also useful as context for Claude Code).*
+
+## In one paragraph
+
+Scribbletime (working name) is a free, open-source, **offline** diary app for Android. You can write any number of notes per day, each with its own time, mood, tags and photos, and use filters and insights to spot patterns. The full feature set is written in Kotlin/Jetpack Compose, **including the approved light-vintage design** (colours, bundled fonts with a font picker, paper grain, the simplified calendar and Entries screens).
+
+**Build status (20 Dec 2026):** the project **compiles** (debug and shrunk release build), and **all 17 unit tests pass**. Package ID: **`io.github.scribbletime`** (matches the GitHub organization `ScribbleTime`). The built app has **no internet permission**. It has **not yet been run on a phone**, so on-device behaviour and the exact look still need checking.
+
+---
+
+## 1. Getting started
+
+### Push to GitHub and get a test build
+
+The organization **ScribbleTime** exists (https://github.com/ScribbleTime), the package ID is set to `io.github.scribbletime`, and `LICENSE` says "The Scribbletime authors".
+
+1. In the organization, create an **empty** repository named `scribbletime` (no README, no .gitignore, no license).
+2. Unzip the project, open the folder in VS Code, and in the terminal run:
+   ```bash
+   git init
+   git add .
+   git update-index --chmod=+x gradlew
+   git commit -m "Initial Scribbletime project"
+   git branch -M main
+   git remote add origin https://github.com/ScribbleTime/scribbletime.git
+   git push -u origin main
+   ```
+   `.gitattributes` keeps `gradlew` in Unix line endings; the `chmod` line keeps it executable for the Linux build on GitHub.
+3. GitHub Actions runs the unit tests and builds a debug APK on every push to `main`: repository → **Actions** → latest run → download **scribbletime-debug-apk**, unzip, open `app-debug.apk` on your phone and allow installing from that source.
+
+### Build locally in VS Code (faster while tweaking)
+
+1. Install **Android Studio** once, only to get the Android SDK (API 35) and JDK 17. Open it, let the setup wizard install the SDK, then close it.
+2. If Gradle can't find the SDK, create `local.properties` in the project root:
+   `sdk.dir=C\:\\Users\\<you>\\AppData\\Local\\Android\\Sdk`
+3. In VS Code, install a Kotlin extension for syntax highlighting.
+4. Phone: Settings → About phone → tap **Build number** 7×, then turn on **USB debugging** in Developer options. Connect by USB.
+5. **Terminal → Run Task**:
+   - *Build debug APK*
+   - *Install on phone (USB)*: builds, installs and starts the app
+   - *Run unit tests*
+
+### Package ID
+
+Set to `io.github.scribbletime` (code under `app/src/main/java/io/github/scribbletime/`). It is the reverse of `scribbletime.github.io`, which only the ScribbleTime organization can own. It can never change after the first public release.
+
+---
+
+## 2. What the app does (all implemented in code)
+
+### Writing
+- **Multiple notes per day.** A day opens as a **timeline**: all notes in time order, note count and average mood at the top, **+ Note** to add one.
+- **Note editor**: editable **time**, autosave, **delete** (with confirmation).
+- **Mood per note**: Awful, Bad, Okay, Good, Great (stored as 1–5; 0 = no mood).
+- **Tags** (activities), per note. Defaults: Work, Sport, Friends, Family, **Partner**, Music, Outdoors, Relaxed, Good sleep, Bad sleep, Productive. Add new ones from the editor; rename, reorder and delete in Settings → Manage tags.
+- **Photos**, up to 5 per pick. Copied into private app storage, scaled to max 2048 px and re-encoded as JPEG, which also strips EXIF/GPS data.
+- **Light Markdown**: headings, **bold**, *italic*, bullet lists, checklists; toolbar buttons and a preview mode. Stored as plain text.
+- **Writing prompts** (20) and **templates** (Gratitude, Daily review, Three good things, Morning pages), in English and Dutch.
+- **On this day**: notes from the same date in earlier years, shown on the day timeline.
+
+### Patterns
+- **Entries tab**: text search plus filters for **period** (7 days, 30 days, 3 months, year, all), **mood** and **tags** (a note needs all selected tags), in any combination. Matches are highlighted.
+- **Insights tab** (follows the active filter): note count, current and longest **streak** (counted in days), average mood, mood distribution, **mood by tag**, average mood per weekday, last 30 days chart, **year in pixels**, and words that appear on better or tougher days.
+- The calendar, the 30-day chart and year in pixels use the **average mood per day**. Filters, distribution, tags and words count **per note**.
+
+### Habit and privacy
+- **Daily reminder** at a chosen time; skipped if a note already exists that day.
+  - Expanded: **five mood buttons** (each saves a note with that mood for the current time, without opening the app), **Write note** (opens a new note) and **Remind me in 1 hour** (one-off snooze; the daily time stays the same).
+- **App lock** with fingerprint, face or the phone's PIN; relocks after 30 s in the background; also hides the app from screenshots and recent apps.
+- **Home-screen widget**: today's average mood, note count and latest note; tap to open today.
+- **Offline guarantee**: the manifest explicitly removes the INTERNET permission, even if a library adds it. Android cloud backup is off. No accounts, no analytics.
+
+### Your data
+- **Backup** as ZIP (notes + photos) or JSON; import merges notes by date + creation time and keeps the most recent edit.
+- **Automatic daily backup** to a folder you choose (local or any cloud app that offers a folder); keeps the last 14.
+- **Export** to PDF and Markdown, grouped per day with times; uses the active filter.
+- **Import from Daylio** (CSV export): every row becomes a note with time, mood and tags.
+
+### Languages
+- English and Dutch.
+- **First launch**: welcome screen with a language list (the phone's language preselected if available; names in their own language).
+- **Settings → Language**: "Phone language" or any shipped language. On Android 13+ the choice also appears in Android's own per-app language setting.
+- Adding a language: copy `res/values/strings.xml` and `arrays.xml` to `res/values-xx/`, translate, then add the locale to `res/xml/locales_config.xml` and `ui/Languages.kt`. About 10–20 KB per language. Big diary apps support 25–30.
+
+---
+
+## 3. Approved design (in `design/scribbletime-demo.html`, ported to the app)
+
+### Look
+- **Light vintage diary**: beige paper, a soft red margin line, blue-grey ruled lines in the editor, top and tab bar as light linen with a thin gold-brown **double line**.
+- **Fine paper grain** (texture option A) over all paper surfaces: generated noise, so no image files needed.
+- Active tab: small **wax-red ribbon**. Primary buttons: wax red.
+
+### Colours (light mode)
+| Use | Colour |
+|---|---|
+| Page paper | `#FBF7EE` |
+| Darker paper (fields, bar tracks) | `#F2EADB` |
+| Top / tab bar gradient | `#F4ECDB` → `#ECE2CD` |
+| Background around the "book" (large screens) | `#E9E0CF` |
+| Text (blue-black ink) | `#2C2A33` |
+| Labels, chips, tags (sepia) | `#7A6649` |
+| Secondary text | `#8A7A62` |
+| Gold-brown (bar text, double lines) | `#6F5A3A` |
+| Wax red (buttons, today's ring, active tab) | `#A8423A` |
+| Lines / dividers | `rgb(122 102 73 / 28%)` |
+| Ruled lines | `rgb(120 140 170 / 22%)` |
+| Margin line | `rgb(196 90 80 / 35%)` |
+
+Dark mode: paper `#26221C`, darker paper `#2F2A22`, bars `#3A3227` → `#332C22`, text `#ECE3CF`, sepia `#CBB894`, gold `#DCC79C`.
+
+### Mood colours (red → green, vintage ink tones; same in demo, app, widget and notification)
+| Mood | Colour |
+|---|---|
+| 1 Awful | `#A8322F` |
+| 2 Bad | `#C46A32` |
+| 3 Okay | `#C39A2E` |
+| 4 Good | `#748F45` |
+| 5 Great | `#2F6E45` |
+
+Text on a mood circle is `#FBF3DE`.
+
+### Fonts
+- Default **Literata** (clear book serif) for all UI and note text.
+- App title "Scribbletime" in **IM Fell English** (old print letter).
+- **Settings → Font**: Clear (Literata), Classic (EB Garamond), Handwriting (Caveat, shown 35% larger), Typewriter (Courier Prime), Modern (Nunito Sans).
+- **Settings → Text size**: Small, Medium, Large.
+- Ruled lines in the editor follow the font and size, so text always sits on the lines.
+- All are free Google Fonts (OFL), **bundled** in `res/font/` as subsetted static files (Latin + Latin Extended, about 1 MB together). Licence: `THIRD_PARTY_NOTICES.md`.
+
+### Where it lives in the code
+- `ui/theme/Theme.kt`: colour schemes (light/dark), `VintageColors` (paper, ink, sepia, gold, wax, lines), bundled fonts, `vintageTypography(font, size)`. Material You wallpaper colours are **off by default** (Settings → Wallpaper colours).
+- `ui/theme/Vintage.kt`: `Modifier.paper()` (paper + grain), `Modifier.linenBar()` (bars with gold double line), `Modifier.dashedBottom()`, `VintageTopBar`.
+- Grain tiles: `res/drawable-nodpi/paper_grain_light.png` and `paper_grain_dark.png` (256 px, regenerate with any noise tool if you want it stronger or softer).
+
+### Screens
+- **Calendar**
+  - Month grid is the main element; month name without a note count.
+  - Day circles are filled with that day's average mood colour, about **76% of the cell** so neighbours don't touch.
+  - **Today**: thick (**5 px**) hand-drawn-style wax-red ring and a red, bold number; no "today" label.
+  - Below the grid: one **Today** line (full date + note count, opens the day), with a full-width wax-red **+ Note** button directly under it.
+  - No "On this day" line here (it lives on the day timeline), no colour legend.
+- **Entries**
+  - One search bar plus a **Filter** button with a count badge.
+  - Period, mood and tags live in a **bottom sheet** whose button says "Show N notes".
+  - Active filters appear as removable chips.
+  - One summary line (count, average mood, thin colour bar).
+  - Notes **grouped under one date heading per day**.
+- **Notes in lists**: dated passages separated by dashed lines (not cards); photos look like small pasted prints.
+- **Day timeline / editor / insights / settings**: as in the demo.
+
+---
+
+## 4. Project map
+
+```
+scribbletime/
+├── HANDOFF.md                this file
+├── README.md                 public readme (features, building, signing, translations)
+├── design/                   approved HTML design reference
+├── .github/workflows/build.yml   CI: tests + debug APK; signed release on tags v*
+├── .vscode/tasks.json        build / install / test tasks
+├── gradle/libs.versions.toml dependency versions
+└── app/src/
+    ├── main/AndroidManifest.xml
+    ├── main/res/             strings (values, values-nl), arrays (prompts, templates),
+    │                         notification layout, icons, widget + locale config
+    ├── main/java/io/github/scribbletime/
+    │   ├── ScribbletimeApp.kt     app singletons; schedules reminder + auto-backup
+    │   ├── MainActivity.kt   language gate, lock, deep links (notification, widget)
+    │   ├── data/             Entry (one row per note), DAO, Room DB, repository,
+    │   │                     settings, backup JSON/ZIP, PDF/Markdown export, Daylio import
+    │   ├── domain/Insights.kt   filters, daily averages, streaks, tag/word stats (pure Kotlin)
+    │   ├── system/           reminder + notification actions, auto-backup worker, widget
+    │   └── ui/               navigation, ViewModel, moods, Markdown, languages, theme,
+    │                         screens: Calendar, Day, NoteEditor, Entries, Insights,
+    │                         Settings, Tags, Lock, Language
+    └── test/                 unit tests: insights, Daylio import, backup JSON
+```
+
+**Stack**: Kotlin 2.1, Compose (BOM 2024.12), Material 3, Room 2.6 (KSP), Navigation Compose, WorkManager, Glance (widget), AndroidX Biometric, AppCompat (per-app language). Min SDK 26, target 35.
+
+---
+
+## 5. Next steps, in order
+
+1. **Push** to `ScribbleTime/scribbletime` (section 1) and check that GitHub Actions is green.
+2. **Install and test on your phone** (checklist below). A debug APK built here was also sent along.
+3. **Check the design on the phone** against `design/scribbletime-demo.html` (grain strength, circle sizes, today's ring, fonts, dark mode) and tweak.
+4. **App icon** (the current one is a placeholder) and screenshots.
+5. **Release prep**: create a signing keystore (README → "Signed releases"), add the four repository secrets, tag `v0.1.0`. Optionally submit to **F-Droid** (the build already leaves out Google's dependency blob).
+6. **After the first public release**: every change to `Entry` needs a database version bump and a Room migration (schemas are exported to `app/schemas/`).
+
+### Test checklist
+- [ ] First launch shows the language screen; switching language in Settings works
+- [ ] Add, edit, re-time and delete notes; several notes on one day; autosave when leaving
+- [ ] Mood, tags, photos (add, view, remove), Markdown toolbar and preview, prompt, template
+- [ ] Calendar colours = daily average; day timeline; "On this day" (needs a note dated a year ago)
+- [ ] Entries search + each filter + combinations; Insights change with the filter
+- [ ] Reminder fires (set the time a few minutes ahead); mood buttons save a note; Write note; snooze
+- [ ] App lock (enable, background > 30 s, unlock); widget on the home screen
+- [ ] Export ZIP → delete all → import ZIP restores notes and photos
+- [ ] Automatic backup to a folder; PDF and Markdown export
+- [ ] Daylio import with a real Daylio CSV
+- [ ] Dark mode; Dutch texts; every font option and text size (editor lines follow the text)
+
+### Known risks and open points
+- **Not yet run on a device**: it compiles and the logic tests pass, but screens, notifications, widget, lock and backups have only been checked in code. Spacing and sizes may need tuning compared with the demo.
+- **Daylio import** follows Daylio's documented CSV columns but hasn't been tested with a real export.
+- **Notification mood buttons** use a custom layout (Android allows only three normal action buttons). Check how it looks on your phone's Android version.
+- **Default tag names** are English even in Dutch; they are user data, so translating them only applies to new installs.
+- **The word patterns in Insights** use an English stop-word list.
+- **Name** "Scribbletime" is a working name. Check Play Store/F-Droid availability before the final choice.
+
+---
+
+## 6. Decisions log
+
+| Decision | Choice |
+|---|---|
+| Platform / stack | Native Android, Kotlin + Compose, offline, open source (MIT) |
+| UI language | English default; Dutch included; chosen on first launch |
+| Notes per day | Multiple; mood, tags, photos and time **per note**; daily average for calendar views |
+| Adding notes | Day opens as a timeline with **+ Note** |
+| Mood colours | Red (bad) → green (good) |
+| Style | Light vintage diary, beige, less brown; clearer default font with a font picker |
+| Paper texture | Option A, fine grain |
+| Mood colours | Vintage ink tones (red → green) |
+| Wallpaper colours (Material You) | Off by default, so the paper look stays |
+| Calendar | Grid first, smaller circles, thick wax ring for today, Today line + **+ Note** button, no month count, no "On this day" |
+| Entries | Search + Filter sheet, removable chips, grouped by day |
+| Reminder | Expanded notification with mood buttons, Write note, 1-hour snooze |
+| Default tags | Includes **Partner** |
+| Name | Scribbletime (working name) |
+| Brand | Own brand, separate from the maintainer's other projects (never mention them in the repo); GitHub organization **ScribbleTime**; package ID `io.github.scribbletime`; license "The Scribbletime authors" |
