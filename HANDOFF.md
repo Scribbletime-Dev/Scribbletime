@@ -6,7 +6,7 @@
 
 Scribbletime (working name) is a free, open-source, **offline** diary app for Android. You can write any number of notes per day, each with its own time, mood, tags and photos, and use filters and insights to spot patterns. The full feature set is written in Kotlin/Jetpack Compose, **including the approved light-vintage design** (colours, bundled fonts with a font picker, paper grain, the simplified calendar and Entries screens).
 
-**Build status (20 Dec 2026):** the project **compiles** (debug and shrunk release build), and **all 17 unit tests pass**. Package ID: **`io.github.scribbletime`** (matches the GitHub organization `ScribbleTime`, which has to be recreated first: see section 1). The built app has **no internet permission**. It has **not yet been run on a phone**, so on-device behaviour and the exact look still need checking.
+**Build status (20 Dec 2026):** the project **compiles** (debug and shrunk release build), and **all 17 unit tests pass**. Package ID: **`io.github.scribbletime`** (repository: `ScribbleTime-Dev/Scribbletime`, see section 1). The built app has **no internet permission**. It has **not yet been run on a phone**, so on-device behaviour and the exact look still need checking.
 
 ---
 
@@ -21,8 +21,8 @@ Scribbletime (working name) is a free, open-source, **offline** diary app for An
   - commits are made as `Scribbletime authors <371590985+ScribbleTime-Dev@users.noreply.github.com>`;
   - `credential.https://github.com.username = ScribbleTime-Dev` and the remote URL `https://ScribbleTime-Dev@github.com/ScribbleTime-Dev/Scribbletime.git` make Git Credential Manager push as that account.
 - **Not in the repo** (see `.gitignore`): APK files, `Sounds/`, `Artwork/`, `Handoff/`.
-- **Organization:** the earlier `ScribbleTime` organization was deleted on 20 Dec 2026. Its name is blocked until about **20 March 2027**. Plan: ask GitHub Support whether it can be restored; otherwise recreate `ScribbleTime` with `ScribbleTime-Dev` as owner once the name is free, then transfer the repository into it (history is kept, old URLs redirect).
-- **No public release before the organization exists again**, because the package ID `io.github.scribbletime` must match it.
+- **Organization:** none. An earlier `ScribbleTime` organization was deleted on 20 Dec 2026; decision: **the repository stays at `ScribbleTime-Dev/Scribbletime` for good** (mainly a personal app).
+- **Package ID** `io.github.scribbletime` stays. It does not match the account name; that only matters if F-Droid asks for proof of ownership, which can be handled then.
 - Actions runs the unit tests and builds a debug APK on every push to `main`: repository → **Actions** → latest run → download **scribbletime-debug-apk**, unzip, open `app-debug.apk` on the phone and allow installing from that source.
 - When committing from Windows, keep `gradlew` executable: `git update-index --chmod=+x gradlew`.
 
@@ -186,9 +186,8 @@ scribbletime/
 2. **Install and test on your phone** (checklist below). Get the APK from the latest Actions run, or install over USB.
 3. **Check the design on the phone** against `design/scribbletime-demo.html` (grain strength, circle sizes, today's ring, fonts, dark mode) and tweak.
 4. **App icon** (the current one is a placeholder) and screenshots.
-5. **Get the `ScribbleTime` organization back** (section 1) and transfer the repository into it.
-6. **Release prep**: create a signing keystore (README → "Signed releases"), add the four repository secrets, tag `v0.1.0`. Optionally submit to **F-Droid** (the build already leaves out Google's dependency blob).
-7. **After the first public release**: every change to `Entry` needs a database version bump and a Room migration (schemas are exported to `app/schemas/`).
+5. **Release prep**: create a signing keystore (README → "Signed releases"), add the four repository secrets, tag `v0.1.0`. Optionally submit to **F-Droid** (the build already leaves out Google's dependency blob).
+6. **After the first public release**: every change to `Entry` needs a database version bump and a Room migration (schemas are exported to `app/schemas/`).
 
 ### Test checklist
 - [ ] First launch shows the language screen; switching language in Settings works
@@ -231,4 +230,4 @@ scribbletime/
 | Reminder | Expanded notification with mood buttons, Write note, 1-hour snooze |
 | Default tags | Includes **Partner** |
 | Name | Scribbletime (working name) |
-| Brand | Own brand, separate from the maintainer's other projects (never mention them in the repo); GitHub account **ScribbleTime-Dev** (organization **ScribbleTime** to be recreated); package ID `io.github.scribbletime`; license "The Scribbletime authors" |
+| Brand | Own brand, separate from the maintainer's other projects (never mention them in the repo); GitHub account **ScribbleTime-Dev**, repository stays there (no organization); package ID `io.github.scribbletime`; license "The Scribbletime authors" |
