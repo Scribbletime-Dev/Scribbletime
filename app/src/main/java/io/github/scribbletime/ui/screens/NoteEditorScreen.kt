@@ -88,7 +88,9 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringArrayResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.text.TextRange
+import androidx.compose.ui.text.style.LineHeightStyle
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.unit.dp
@@ -618,7 +620,13 @@ private fun RuledTextField(
     val v = LocalVintage.current
     val base = MaterialTheme.typography.bodyLarge
     val lineHeight = base.fontSize * 1.65f
-    val style = base.copy(color = v.ink, lineHeight = lineHeight)
+    // Every line exactly one rule high (no trimming above the first line), so text stays on the rules.
+    val style = base.copy(
+        color = v.ink,
+        lineHeight = lineHeight,
+        lineHeightStyle = LineHeightStyle(LineHeightStyle.Alignment.Center, LineHeightStyle.Trim.None),
+    )
+    var layout by remember { mutableStateOf<TextLayoutResult?>(null) }
     val density = LocalDensity.current
     val linePx = with(density) { lineHeight.toPx() }
     val top = 4.dp
@@ -632,13 +640,17 @@ private fun RuledTextField(
         textStyle = style,
         cursorBrush = SolidColor(v.ink),
         keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences),
+        onTextLayout = { layout = it },
         modifier = Modifier
             .fillMaxWidth()
             .heightIn(min = (LocalConfiguration.current.screenHeightDp * 0.6f).dp)
             .drawBehind {
                 val w = 1.dp.toPx()
                 val topPx = top.toPx()
-                var y = topPx + linePx - w
+                // Rule just under the first baseline, then one rule per line height.
+                val baseline = layout?.takeIf { it.lineCount > 0 }?.getLineBaseline(0) ?: (linePx * 0.7f)
+                val gap = (linePx - baseline).coerceAtLeast(0f) * 0.35f
+                var y = topPx + baseline + gap
                 while (y < size.height) {
                     drawLine(v.rule, Offset(0f, y), Offset(size.width, y), w)
                     y += linePx
