@@ -129,6 +129,10 @@ object StopWords {
         "goed", "leuk",
         // German, French, Spanish, Polish, Italian, Portuguese
         "gut", "schlecht", "bien", "bon", "mal", "bueno", "dobrze", "źle", "bene", "male", "bem", "bom",
+        // Found in the bundled lists (checked 25 Dec 2026): es, it, pt, sv/da/no, fi, tr, ru, cs, hu,
+        // ro, id/ms, ca, sl, bg. Galician "ben" is left out: it is a Dutch stop word ("ik ben").
+        "buena", "buono", "boa", "bra", "god", "godt", "hyvä", "iyi", "хорошо", "хороший", "dobrý",
+        "jó", "bine", "baik", "bé", "dobro", "добре",
     )
 
     /**
@@ -137,4 +141,22 @@ object StopWords {
      */
     fun blocked(extra: Set<String> = emptySet(), hidden: Set<String> = emptySet()): Set<String> =
         (dutch + english + extra) - moodWords + hidden
+
+    /**
+     * Languages the notes are written in: every language in [lists] whose words make up at least
+     * [minShare] of all word tokens in [texts], plus the codes in [always] that [lists] contains
+     * (the phone's languages and the app language).
+     */
+    fun detect(
+        texts: List<String>,
+        lists: Map<String, Set<String>>,
+        always: Set<String>,
+        minShare: Double = 0.10,
+    ): Set<String> {
+        val tokens = texts.flatMap(InsightsCalculator::tokens)
+        val detected = if (tokens.isEmpty()) emptySet() else lists.filter { (_, words) ->
+            tokens.count { it in words }.toDouble() / tokens.size >= minShare
+        }.keys
+        return detected + always.filter { it in lists }
+    }
 }

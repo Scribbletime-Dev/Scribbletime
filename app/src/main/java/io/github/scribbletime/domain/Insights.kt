@@ -166,12 +166,15 @@ object InsightsCalculator {
         return best
     }
 
-    fun words(text: String, stopWords: Set<String>): Set<String> =
+    /** Lower-case word tokens of [text], without numbers; used for word patterns and language detection. */
+    fun tokens(text: String): List<String> =
         text.lowercase()
             .split(splitter)
             .map { it.trim('\'') }
-            .filter { it.length >= 3 && it !in stopWords && !it.all(Char::isDigit) }
-            .toSet()
+            .filter { it.isNotEmpty() && !it.all(Char::isDigit) }
+
+    fun words(text: String, stopWords: Set<String>): Set<String> =
+        tokens(text).filter { it.length >= 3 && it !in stopWords }.toSet()
 
     /**
      * Finds words whose entries have a clearly higher or lower average mood than usual.

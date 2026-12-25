@@ -30,6 +30,10 @@ jobs:
       - name: Debug APK
         run: ./gradlew assembleDebug
 
+      # Shrunk release build (unsigned without secrets): catches R8 / resource-shrinking problems.
+      - name: Release build check
+        run: ./gradlew assembleRelease
+
       - uses: actions/upload-artifact@v6
         with:
           name: scribbletime-debug-apk
