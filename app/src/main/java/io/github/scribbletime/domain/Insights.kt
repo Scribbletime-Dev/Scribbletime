@@ -3,6 +3,7 @@ package io.github.scribbletime.domain
 import io.github.scribbletime.data.Entry
 import java.time.DayOfWeek
 import java.time.LocalDate
+import kotlin.math.ceil
 
 enum class Period(val days: Long?) { ALL(null), WEEK(7), MONTH(30), QUARTER(91), YEAR(365) }
 
@@ -80,22 +81,22 @@ object InsightsCalculator {
 
     private val splitter = Regex("[^\\p{L}\\p{N}']+")
 
-    // Small English stop list. Extend per language when translations are added.
-    private val stopWords = setOf(
-        "the", "and", "for", "but", "not", "with", "that", "this", "was", "were", "are", "had", "has",
-        "have", "you", "your", "she", "her", "him", "his", "they", "them", "their", "its", "it's",
-        "i'm", "i've", "i'd", "me", "my", "our", "out", "all", "just", "very", "really", "too", "then",
-        "than", "there", "what", "when", "who", "how", "why", "which", "from", "into", "about", "after",
-        "before", "again", "some", "more", "most", "much", "any", "can", "could", "would", "should",
-        "did", "does", "doing", "been", "being", "will", "also", "got", "get", "today", "day", "like",
-        "one", "still", "now", "don't", "didn't", "a", "an", "to", "of", "in", "on", "at", "so", "is",
-    )
+    // Word patterns: see docs/superpowers/specs/2026-12-25-insight-words-design.md.
+    /** Fewer notes with a mood than this: no word patterns (they would be chance). */
+    const val MIN_MOOD_NOTES = 10
+    /** A word needs at least this many notes, and at least [MIN_WORD_SHARE] of the mood notes. */
+    const val MIN_WORD_NOTES = 3
+    const val MIN_WORD_SHARE = 0.05
+    /** A word in this share of the mood notes or more cannot tell days apart. */
+    const val MAX_WORD_SHARE = 0.40
+    /** Smallest mood difference (in mood points) that counts as a pattern. */
+    const val MIN_DELTA = 0.3
 
     fun compute(
         entries: List<Entry>,
         today: LocalDate,
         days: Int = 30,
-        minWordCount: Int = 3,
+        stopWords: Set<String> = StopWords.blocked(),
     ): Insights {
         val withMood = entries.filter { it.mood in 1..5 }
         val average = if (withMood.isEmpty()) null else withMood.map { it.mood }.average()
@@ -110,7 +111,7 @@ object InsightsCalculator {
             d to (moodByDate[d.toString()] ?: 0)
         }
 
-        val (better, tough) = wordStats(withMood, average, minWordCount)
+        val (better, tough) = wordStats(withMood, average, stopWords)
         return Insights(
             entryCount = entries.size,
             moodCount = withMood.size,
@@ -165,7 +166,7 @@ object InsightsCalculator {
         return best
     }
 
-    fun words(text: String): Set<String> =
+    fun words(text: String, stopWords: Set<String>): Set<String> =
         text.lowercase()
             .split(splitter)
             .map { it.trim('\'') }
@@ -173,32 +174,35 @@ object InsightsCalculator {
             .toSet()
 
     /**
-     * Finds words whose entries have a noticeably higher or lower average mood than usual.
-     * A word counts once per entry and must appear in at least [minCount] entries.
+     * Finds words whose entries have a clearly higher or lower average mood than usual.
+     * A word counts once per entry. Too few mood notes, too rare or too common words and small
+     * differences are left out (see the constants above).
      */
     fun wordStats(
         withMood: List<Entry>,
         overall: Double?,
-        minCount: Int,
+        stopWords: Set<String>,
         limit: Int = 8,
     ): Pair<List<WordStat>, List<WordStat>> {
-        if (overall == null || withMood.size < minCount * 2) return emptyList<WordStat>() to emptyList()
+        val total = withMood.size
+        if (overall == null || total < MIN_MOOD_NOTES) return emptyList<WordStat>() to emptyList()
+        val minCount = maxOf(MIN_WORD_NOTES, ceil(MIN_WORD_SHARE * total).toInt())
 
         val moodsByWord = HashMap<String, MutableList<Int>>()
         withMood.forEach { e ->
-            words(e.text).forEach { w -> moodsByWord.getOrPut(w) { mutableListOf() }.add(e.mood) }
+            words(e.text, stopWords).forEach { w -> moodsByWord.getOrPut(w) { mutableListOf() }.add(e.mood) }
         }
         val stats = moodsByWord
-            .filter { (_, moods) -> moods.size >= minCount && moods.size < withMood.size }
+            .filter { (_, moods) -> moods.size >= minCount && moods.size.toDouble() / total < MAX_WORD_SHARE }
             .map { (word, moods) ->
                 val avg = moods.average()
                 WordStat(word, moods.size, avg, avg - overall)
             }
 
-        val better = stats.filter { it.delta > 0.05 }
+        val better = stats.filter { it.delta >= MIN_DELTA }
             .sortedWith(compareByDescending<WordStat> { it.delta }.thenByDescending { it.count })
             .take(limit)
-        val tough = stats.filter { it.delta < -0.05 }
+        val tough = stats.filter { it.delta <= -MIN_DELTA }
             .sortedWith(compareBy<WordStat> { it.delta }.thenByDescending { it.count })
             .take(limit)
         return better to tough

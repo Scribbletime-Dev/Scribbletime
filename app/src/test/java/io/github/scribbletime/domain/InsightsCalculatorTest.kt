@@ -2,6 +2,7 @@ package io.github.scribbletime.domain
 
 import io.github.scribbletime.data.Entry
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.time.LocalDate
@@ -117,21 +118,71 @@ class InsightsCalculatorTest {
         assertEquals(2, InsightsCalculator.currentStreak(dates, today))
     }
 
+    /** 4 studio notes (mood 5), 4 office notes (mood 1–2), 4 neutral notes (mood 3). */
+    private fun studioOffice(): List<Entry> = listOf(
+        entry(0, "studio session", 5),
+        entry(1, "studio mixing", 5),
+        entry(2, "studio guitar", 5),
+        entry(3, "studio vocals", 5),
+        entry(4, "office deadline", 1),
+        entry(5, "office meetings", 2),
+        entry(6, "office printer", 2),
+        entry(7, "office email", 1),
+        entry(8, "quiet walk", 3),
+        entry(9, "park bench", 3),
+        entry(10, "cooking pasta", 3),
+        entry(11, "reading novel", 3),
+    )
+
     @Test
     fun wordStats_findsWordsOnBetterAndTougherDays() {
-        val list = listOf(
-            entry(0, "studio session", 5),
-            entry(1, "studio all evening", 5),
-            entry(2, "long studio day", 4),
-            entry(3, "office meetings", 2),
-            entry(4, "office deadline", 1),
-            entry(5, "office again", 2),
-            entry(6, "quiet evening", 3),
-        )
-        val insights = InsightsCalculator.compute(list, today)
+        val insights = InsightsCalculator.compute(studioOffice(), today)
         assertEquals("studio", insights.betterDayWords.first().word)
         assertEquals("office", insights.toughDayWords.first().word)
         assertTrue(insights.betterDayWords.first().delta > 0)
+    }
+
+    @Test
+    fun wordStats_skipsWordsInMostNotes() {
+        // "koffie" is in 5 of 12 notes (≥ 40 %), mostly better ones.
+        val list = studioOffice().mapIndexed { i, e -> if (i < 4 || i == 8) e.copy(text = e.text + " koffie") else e }
+        val insights = InsightsCalculator.compute(list, today)
+        assertFalse(insights.betterDayWords.any { it.word == "koffie" })
+        assertFalse(insights.toughDayWords.any { it.word == "koffie" })
+    }
+
+    @Test
+    fun wordStats_needsTenMoodNotes() {
+        val list = studioOffice().filterIndexed { i, _ -> i != 3 && i != 7 && i != 11 } // 9 mood notes
+        val insights = InsightsCalculator.compute(list, today)
+        assertTrue(insights.betterDayWords.isEmpty())
+        assertTrue(insights.toughDayWords.isEmpty())
+    }
+
+    @Test
+    fun wordStats_ignoresSmallDifferences() {
+        // Overall average 3.0; "wandeling" averages 3.2 (delta 0.2 < 0.3).
+        val moods = listOf(4, 4, 4, 2, 2, 4, 4, 4, 2, 2, 2, 2)
+        val list = moods.mapIndexed { i, m -> entry(i.toLong(), if (i < 5) "wandeling" else "note$i", m) }
+        val insights = InsightsCalculator.compute(list, today)
+        assertFalse(insights.betterDayWords.any { it.word == "wandeling" })
+    }
+
+    @Test
+    fun wordStats_blocksDutchCommonWords() {
+        val list = (0..3).map { entry(it.toLong(), "lekker van haar hebben", 5) } +
+            (4..7).map { entry(it.toLong(), "ruzie gehad", 1) } +
+            listOf("regen", "trein", "boek", "fiets").mapIndexed { i, w -> entry(8L + i, w, 3) }
+        val insights = InsightsCalculator.compute(list, today)
+        val better = insights.betterDayWords.map { it.word }
+        assertTrue("lekker" in better)
+        assertFalse("van" in better || "haar" in better || "hebben" in better)
+        assertEquals("ruzie", insights.toughDayWords.first().word)
+    }
+
+    @Test
+    fun words_normalisesCaseAndPunctuation() {
+        assertEquals(setOf("goed"), InsightsCalculator.words("Goed! m'n don't", StopWords.blocked()))
     }
 
     @Test
