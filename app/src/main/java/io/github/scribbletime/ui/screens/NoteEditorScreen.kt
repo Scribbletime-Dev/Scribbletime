@@ -647,13 +647,16 @@ private fun RuledTextField(
             .drawBehind {
                 val w = 1.dp.toPx()
                 val topPx = top.toPx()
-                // Rule just under the first baseline, then one rule per line height.
-                val baseline = layout?.takeIf { it.lineCount > 0 }?.getLineBaseline(0) ?: (linePx * 0.7f)
-                val gap = (linePx - baseline).coerceAtLeast(0f) * 0.35f
+                // Measure the real text layout (it follows the phone's font size), so the rules
+                // have exactly the spacing of the text: a rule just under each baseline.
+                val l = layout?.takeIf { it.lineCount > 0 }
+                val step = l?.let { it.getLineBottom(0) - it.getLineTop(0) }?.takeIf { it > 0f } ?: linePx
+                val baseline = l?.getLineBaseline(0) ?: (step * 0.7f)
+                val gap = (step - baseline).coerceAtLeast(0f) * 0.35f
                 var y = topPx + baseline + gap
                 while (y < size.height) {
                     drawLine(v.rule, Offset(0f, y), Offset(size.width, y), w)
-                    y += linePx
+                    y += step
                 }
                 val x = marginX.toPx()
                 drawLine(v.margin, Offset(x, 0f), Offset(x, size.height), w)
