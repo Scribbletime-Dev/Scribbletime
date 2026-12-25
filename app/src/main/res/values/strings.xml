@@ -199,4 +199,11 @@
     <string name="size_small">Small</string>
     <string name="size_medium">Medium</string>
     <string name="size_large">Large</string>
+    <string name="hide_word_title">Hide "%1$s"?</string>
+    <string name="hide_word_text">It won\'t appear in word patterns any more. You can bring it back in Settings.</string>
+    <string name="hide">Hide</string>
+    <string name="restore">Restore</string>
+    <string name="hidden_words">Hidden words</string>
+    <string name="hidden_words_empty">No hidden words.</string>
+    <string name="hidden_words_help">Tap a word in Insights to hide it from the word patterns.</string>
 </resources>

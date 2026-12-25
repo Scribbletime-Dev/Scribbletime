@@ -38,6 +38,7 @@ import io.github.scribbletime.ui.screens.NoteEditorScreen
 import io.github.scribbletime.ui.screens.EntriesScreen
 import io.github.scribbletime.ui.screens.InsightsScreen
 import io.github.scribbletime.ui.screens.SettingsScreen
+import io.github.scribbletime.ui.screens.HiddenWordsScreen
 import io.github.scribbletime.ui.screens.TagsScreen
 import io.github.scribbletime.ui.theme.LocalVintage
 import io.github.scribbletime.ui.theme.linenBar
@@ -120,7 +121,10 @@ fun ScribbletimeNav(
             }
             composable("entries") { EntriesScreen(vm, onOpenNote = openNote) }
             composable("insights") { InsightsScreen(vm) }
-            composable("settings") { SettingsScreen(vm, onManageTags = { nav.navigate("tags") }) }
+            composable("settings") {
+                SettingsScreen(vm, onManageTags = { nav.navigate("tags") }, onHiddenWords = { nav.navigate("hidden_words") })
+            }
+            composable("hidden_words") { HiddenWordsScreen(vm, onBack = { nav.popBackStack() }) }
             composable("tags") { TagsScreen(vm, onBack = { nav.popBackStack() }) }
             composable("day/{date}", arguments = listOf(navArgument("date") { type = NavType.StringType })) { entry ->
                 val date = parseDate(entry.arguments?.getString("date"))

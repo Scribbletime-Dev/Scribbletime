@@ -31,6 +31,8 @@ data class Settings(
     val languageChosen: Boolean = false,
     /** Tags offered in the editor, in display order. */
     val tags: List<String> = DEFAULT_TAGS,
+    /** Words the person hid from Insights → word patterns (lower case). */
+    val hiddenWords: Set<String> = emptySet(),
 ) {
     companion object {
         val DEFAULT_TAGS = listOf(
@@ -69,6 +71,8 @@ class SettingsStore(context: Context) {
             backupFolder = prefs.getString("backupFolder", null),
             languageChosen = prefs.getBoolean("languageChosen", d.languageChosen),
             tags = tagsJson?.let { runCatching { Converters().toList(it) }.getOrNull() } ?: d.tags,
+            hiddenWords = prefs.getString("hiddenWords", null)
+                ?.let { runCatching { Converters().toList(it).toSet() }.getOrNull() } ?: d.hiddenWords,
         )
     }
 
@@ -85,6 +89,7 @@ class SettingsStore(context: Context) {
             .putString("backupFolder", s.backupFolder)
             .putBoolean("languageChosen", s.languageChosen)
             .putString("tags", JSONArray(s.tags).toString())
+            .putString("hiddenWords", JSONArray(s.hiddenWords.sorted()).toString())
             .apply()
     }
 }

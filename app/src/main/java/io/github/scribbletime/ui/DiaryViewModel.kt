@@ -1,5 +1,6 @@
 package io.github.scribbletime.ui
 
+import android.content.res.Resources
 import android.net.Uri
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider.AndroidViewModelFactory.Companion.APPLICATION_KEY
@@ -16,9 +17,11 @@ import io.github.scribbletime.data.Settings
 import io.github.scribbletime.data.ThemeMode
 import io.github.scribbletime.domain.EntryFilter
 import io.github.scribbletime.domain.Period
+import io.github.scribbletime.domain.StopWords
 import io.github.scribbletime.domain.applyFilter
 import io.github.scribbletime.system.AutoBackup
 import io.github.scribbletime.system.Reminders
+import io.github.scribbletime.system.StopWordAssets
 import io.github.scribbletime.system.TodayWidget
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -26,6 +29,9 @@ import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.flowOn
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
@@ -49,6 +55,42 @@ class DiaryViewModel(private val app: ScribbletimeApp) : ViewModel() {
     val allTags: StateFlow<List<String>> = combine(store.state, repo.entries) { s, list ->
         (s.tags + list.flatMap { it.tags }).distinct()
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), store.current.tags)
+
+    // ---- Word patterns (Insights) -----------------------------------------------------------
+
+    /** Bundled stop lists for other languages (assets/stopwords), read once. */
+    private val bundledStopWords = MutableStateFlow<Map<String, Set<String>>>(emptyMap())
+
+    init {
+        viewModelScope.launch(Dispatchers.IO) { bundledStopWords.value = StopWordAssets.load(app) }
+    }
+
+    /** Stop words of the bundled languages the notes are written in, plus phone and app languages. */
+    private val detectedStopWords = combine(repo.entries, bundledStopWords) { list, lists ->
+        if (lists.isEmpty()) return@combine emptySet()
+        val always = phoneAndAppLanguages()
+        StopWords.detect(list.map { it.text }, lists, always).flatMap { lists[it].orEmpty() }.toSet()
+    }.flowOn(Dispatchers.Default)
+
+    /** Everything Insights skips: curated nl + en, detected languages, and the hidden words. */
+    val stopWords: StateFlow<Set<String>> = combine(
+        detectedStopWords,
+        store.state.map { it.hiddenWords }.distinctUntilChanged(),
+    ) { extra, hidden -> StopWords.blocked(extra, hidden) }
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), StopWords.blocked(hidden = store.current.hiddenWords))
+
+    fun hideWord(word: String) = store.update { it.copy(hiddenWords = it.hiddenWords + word.lowercase()) }
+
+    fun unhideWord(word: String) = store.update { it.copy(hiddenWords = it.hiddenWords - word) }
+
+    private fun phoneAndAppLanguages(): Set<String> {
+        val phone = Resources.getSystem().configuration.locales
+        val codes = (0 until phone.size()).map { phone[it].language } + listOfNotNull(Languages.current())
+        // Old Java codes and Norwegian variants, as stopwords-iso names them.
+        return codes.map {
+            when (it) { "iw" -> "he"; "in" -> "id"; "nb", "nn" -> "no"; else -> it }
+        }.toSet()
+    }
 
     private val _filter = MutableStateFlow(EntryFilter())
     val filter: StateFlow<EntryFilter> = _filter.asStateFlow()

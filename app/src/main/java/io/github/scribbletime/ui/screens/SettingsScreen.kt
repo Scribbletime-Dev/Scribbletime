@@ -19,6 +19,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.Label
+import androidx.compose.material.icons.filled.VisibilityOff
 import androidx.compose.material.icons.filled.Backup
 import androidx.compose.material.icons.filled.DeleteForever
 import androidx.compose.material.icons.filled.Description
@@ -88,7 +89,7 @@ import java.time.format.FormatStyle
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun SettingsScreen(vm: DiaryViewModel, onManageTags: () -> Unit) {
+fun SettingsScreen(vm: DiaryViewModel, onManageTags: () -> Unit, onHiddenWords: () -> Unit) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     val snackbar = remember { SnackbarHostState() }
@@ -321,6 +322,18 @@ fun SettingsScreen(vm: DiaryViewModel, onManageTags: () -> Unit) {
                 supportingContent = { Text(settings.tags.joinToString(", "), maxLines = 2) },
                 leadingContent = { Icon(Icons.AutoMirrored.Filled.Label, null) },
                 modifier = Modifier.clickable(onClick = onManageTags),
+            )
+            ListItem(
+                colors = ListItemDefaults.colors(containerColor = Color.Transparent),
+                headlineContent = { Text(stringResource(R.string.hidden_words)) },
+                supportingContent = {
+                    Text(
+                        settings.hiddenWords.sorted().joinToString(", ").ifEmpty { stringResource(R.string.hidden_words_empty) },
+                        maxLines = 2,
+                    )
+                },
+                leadingContent = { Icon(Icons.Filled.VisibilityOff, null) },
+                modifier = Modifier.clickable(onClick = onHiddenWords),
             )
             HorizontalDivider()
 

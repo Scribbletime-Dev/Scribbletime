@@ -181,6 +181,12 @@ class InsightsCalculatorTest {
     }
 
     @Test
+    fun wordStats_hiddenWordNotListed() {
+        val insights = InsightsCalculator.compute(studioOffice(), today, stopWords = StopWords.blocked(hidden = setOf("studio")))
+        assertFalse(insights.betterDayWords.any { it.word == "studio" })
+    }
+
+    @Test
     fun words_normalisesCaseAndPunctuation() {
         assertEquals(setOf("goed"), InsightsCalculator.words("Goed! m'n don't", StopWords.blocked()))
     }

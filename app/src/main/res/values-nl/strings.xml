@@ -197,4 +197,11 @@
     <string name="size_small">Klein</string>
     <string name="size_medium">Normaal</string>
     <string name="size_large">Groot</string>
+    <string name="hide_word_title">"%1$s" verbergen?</string>
+    <string name="hide_word_text">Het verschijnt niet meer bij woordpatronen. Je kunt het terugzetten in Instellingen.</string>
+    <string name="hide">Verbergen</string>
+    <string name="restore">Terugzetten</string>
+    <string name="hidden_words">Verborgen woorden</string>
+    <string name="hidden_words_empty">Geen verborgen woorden.</string>
+    <string name="hidden_words_help">Tik in Inzichten op een woord om het te verbergen bij de woordpatronen.</string>
 </resources>

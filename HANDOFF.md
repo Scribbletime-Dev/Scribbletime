@@ -188,7 +188,7 @@ scribbletime/
 2. **Install and test on your phone** (checklist below). **In progress since 20 Dec 2026**: the maintainer is using the app for a few days and will come back with tweaks.
    - Test phone: Samsung Galaxy S10 (SM-G973F), Android 12, USB debugging on.
    - Install loop on the Windows PC (no Android SDK yet, so CI builds the APK): push → wait for the Actions run → `gh run download <run-id> -R Scribbletime-Dev/Scribbletime -n scribbletime-debug-apk` (**always pass the run id**, otherwise gh may fetch an older build) → `adb install -r app-debug.apk`.
-   - Tools on that PC: adb in `%LOCALAPPDATA%\Android\Sdk\platform-tools`, portable JDK 17 in `%LOCALAPPDATA%\Programs\jdk17`. Installing the Android SDK (Android Studio) would allow local builds.
+   - Tools on that PC (since 25 Dec 2026 local builds work): Android SDK in `%LOCALAPPDATA%\Android\Sdk` (platform 35, build-tools 35.0.0, adb; installed with the new `android` CLI, always pass `--no-metrics`), portable JDK 17 in `%LOCALAPPDATA%\Programs\jdk17` (set `JAVA_HOME` to it), `local.properties` points at the SDK. CI also runs `assembleRelease` (unsigned) on every push.
    - Play Protect blocks the APK when opened from Files ("App geblokkeerd"); tap **Toch installeren**, or install over USB.
    - Fixed after the first device run: dark text in dark mode (default content colour is now the ink colour), light theme by default, live language preview on the first-launch screen, year in pixels as dots with ring for empty days, default tags translated, note editor redesigned (see section 3, "Note editor").
 3. **Check the design on the phone** against `design/scribbletime-demo.html` (grain strength, circle sizes, today's ring, fonts, dark mode) and tweak.
@@ -214,7 +214,7 @@ scribbletime/
 - **Daylio import** follows Daylio's documented CSV columns but hasn't been tested with a real export.
 - **Notification mood buttons** use a custom layout (Android allows only three normal action buttons). Check how it looks on your phone's Android version.
 - **Default tags** are translated (`default_tags` in `res/values*/arrays.xml`, same order in every language). Choosing a language, on first launch or in Settings, renames default tags that are still unchanged, also in existing notes; tags the person made or renamed stay as they are. A new language needs its own `default_tags` list.
-- **The word patterns in Insights** use an English stop-word list.
+- **Word patterns in Insights** (since 25 Dec 2026, design in `docs/superpowers/specs/2026-12-25-insight-words-design.md`): curated Dutch and English stop words always apply (`domain/StopWords.kt`); bundled stopwords-iso lists for 56 more languages (`assets/stopwords/`, MIT) apply when the notes are written in that language (≥ 10 % of the words) or it is a phone or app language; mood words (`goed`, `leuk`, `good`, `gut`, …) are never blocked; words in ≥ 40 % of mood notes are skipped; a word needs ≥ 3 notes and ≥ 5 %, a mood difference ≥ 0.3, and the section needs ≥ 10 mood notes. Tap a word to hide it; Settings → Hidden words restores it. Hidden words are not in the backup. **A new UI language**: add its curated list to `StopWords.kt` only if the bundled one is poor, and check its mood words are in `StopWords.moodWords`.
 - **Name** "Scribbletime" is a working name. Check Play Store/F-Droid availability before the final choice.
 
 ---

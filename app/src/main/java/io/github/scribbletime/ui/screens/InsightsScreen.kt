@@ -1,5 +1,9 @@
 package io.github.scribbletime.ui.screens
 
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.material3.AlertDialog
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -73,7 +77,9 @@ fun InsightsScreen(vm: DiaryViewModel) {
     val filter by vm.filter.collectAsStateWithLifecycle()
     val today = LocalDate.now()
 
-    val insights = remember(filtered, today) { InsightsCalculator.compute(filtered, today) }
+    val stopWords by vm.stopWords.collectAsStateWithLifecycle()
+    val insights = remember(filtered, today, stopWords) { InsightsCalculator.compute(filtered, today, stopWords = stopWords) }
+    var hiding by remember { mutableStateOf<String?>(null) }
     // Streaks are about the writing habit, so they always use every entry.
     val dates = remember(all) { all.map { it.localDate() }.toSet() }
     val streak = remember(dates, today) { InsightsCalculator.currentStreak(dates, today) }
@@ -160,10 +166,22 @@ fun InsightsScreen(vm: DiaryViewModel) {
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             } else {
-                Section(stringResource(R.string.section_better_words)) { WordList(insights.betterDayWords) }
-                Section(stringResource(R.string.section_tough_words)) { WordList(insights.toughDayWords) }
+                Section(stringResource(R.string.section_better_words)) { WordList(insights.betterDayWords, onTap = { hiding = it }) }
+                Section(stringResource(R.string.section_tough_words)) { WordList(insights.toughDayWords, onTap = { hiding = it }) }
             }
         }
+    }
+
+    hiding?.let { word ->
+        AlertDialog(
+            onDismissRequest = { hiding = null },
+            title = { Text(stringResource(R.string.hide_word_title, word)) },
+            text = { Text(stringResource(R.string.hide_word_text)) },
+            confirmButton = {
+                TextButton(onClick = { vm.hideWord(word); hiding = null }) { Text(stringResource(R.string.hide)) }
+            },
+            dismissButton = { TextButton(onClick = { hiding = null }) { Text(stringResource(R.string.cancel)) } },
+        )
     }
 }
 
@@ -301,14 +319,18 @@ private fun YearInPixels(entries: List<Entry>, today: LocalDate) {
 }
 
 @Composable
-private fun WordList(words: List<WordStat>) {
+private fun WordList(words: List<WordStat>, onTap: (String) -> Unit) {
     if (words.isEmpty()) {
         Text("–", color = MaterialTheme.colorScheme.onSurfaceVariant)
         return
     }
     words.forEach { w ->
         val mood = Mood.of(Math.round(w.averageMood).toInt())
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+        Row(
+            Modifier.fillMaxWidth().clickable { onTap(w.word) }.padding(vertical = 4.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(10.dp),
+        ) {
             MoodDot(mood?.color ?: MaterialTheme.colorScheme.outline)
             Text(w.word, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f))
             Text(
@@ -319,7 +341,10 @@ private fun WordList(words: List<WordStat>) {
             Text(
                 (if (w.delta >= 0) "+" else "") + formatMood(w.delta),
                 style = MaterialTheme.typography.labelLarge,
-                modifier = Modifier.width(40.dp),
+                maxLines = 1,
+                softWrap = false,
+                textAlign = TextAlign.End,
+                modifier = Modifier.widthIn(min = 40.dp),
             )
         }
     }
