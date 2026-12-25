@@ -187,6 +187,11 @@ class InsightsCalculatorTest {
     }
 
     @Test
+    fun words_curlyApostropheKeepsWordWhole() {
+        assertEquals(emptySet<String>(), InsightsCalculator.words("don\u2019t couldn\u2019t", StopWords.blocked()))
+    }
+
+    @Test
     fun words_normalisesCaseAndPunctuation() {
         assertEquals(setOf("goed"), InsightsCalculator.words("Goed! m'n don't", StopWords.blocked()))
     }

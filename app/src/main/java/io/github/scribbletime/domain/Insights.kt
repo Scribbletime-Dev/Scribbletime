@@ -168,7 +168,8 @@ object InsightsCalculator {
 
     /** Lower-case word tokens of [text], without numbers; used for word patterns and language detection. */
     fun tokens(text: String): List<String> =
-        text.lowercase()
+        // Phone keyboards often type curly apostrophes (don’t); treat them like '.
+        text.replace('\u2019', '\'').replace('\u2018', '\'').lowercase()
             .split(splitter)
             .map { it.trim('\'') }
             .filter { it.isNotEmpty() && !it.all(Char::isDigit) }

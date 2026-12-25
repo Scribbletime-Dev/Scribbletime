@@ -55,4 +55,40 @@ class StopWordsTest {
     fun detect_emptyNotes() {
         assertEquals(setOf("es"), StopWords.detect(emptyList(), lists, always = setOf("es")))
     }
+
+    /** The real bundled lists (unit tests run in the app module folder). */
+    private val realLists: Map<String, Set<String>> by lazy {
+        java.io.File("src/main/assets/stopwords").listFiles().orEmpty().associate { f ->
+            f.nameWithoutExtension to f.readLines(Charsets.UTF_8).map { it.trim() }.filter { it.isNotEmpty() }.toSet()
+        }
+    }
+
+    @Test
+    fun detect_realLists_englishNotesPickNoOtherLanguage() {
+        val notes = listOf(
+            "Today I went to the gym with my sister and we had a great time.",
+            "Work was busy, I was tired but the evening was nice and quiet.",
+            "We walked to the park, it was sunny and I felt calm all day.",
+        )
+        assertEquals(emptySet<String>(), StopWords.detect(notes, realLists, always = emptySet()))
+    }
+
+    @Test
+    fun detect_realLists_dutchNotesPickNoOtherLanguage() {
+        val notes = listOf(
+            "Vandaag met mijn man lang gewandeld in het bos, daarna lekker gegeten.",
+            "Op het werk was het druk maar ik heb veel gedaan en was best tevreden.",
+            "We zijn naar de markt geweest en hebben een mooie plant gekocht.",
+        )
+        assertEquals(emptySet<String>(), StopWords.detect(notes, realLists, always = emptySet()))
+    }
+
+    @Test
+    fun detect_realLists_spanishNotesPickSpanish() {
+        val notes = listOf(
+            "Hoy fui a la playa con mi familia y comimos paella en un restaurante.",
+            "El trabajo fue largo pero por la tarde paseamos por el parque.",
+        )
+        assertTrue("es" in StopWords.detect(notes, realLists, always = emptySet()))
+    }
 }

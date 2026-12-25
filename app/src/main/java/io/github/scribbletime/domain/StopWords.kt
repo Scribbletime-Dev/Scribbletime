@@ -144,8 +144,10 @@ object StopWords {
 
     /**
      * Languages the notes are written in: every language in [lists] whose words make up at least
-     * [minShare] of all word tokens in [texts], plus the codes in [always] that [lists] contains
-     * (the phone's languages and the app language).
+     * [minShare] of the word tokens (3+ letters) in [texts], plus the codes in [always] that
+     * [lists] contains (the phone's languages and the app language).
+     * Words in the curated Dutch and English lists do not count as a hit: short shared words
+     * ("was", "man", "die") would otherwise make Dutch or English notes look German, Afrikaans, ….
      */
     fun detect(
         texts: List<String>,
@@ -153,9 +155,10 @@ object StopWords {
         always: Set<String>,
         minShare: Double = 0.10,
     ): Set<String> {
-        val tokens = texts.flatMap(InsightsCalculator::tokens)
+        val tokens = texts.flatMap(InsightsCalculator::tokens).filter { it.length >= 3 }
+        val candidates = tokens.filter { it !in dutch && it !in english }
         val detected = if (tokens.isEmpty()) emptySet() else lists.filter { (_, words) ->
-            tokens.count { it in words }.toDouble() / tokens.size >= minShare
+            candidates.count { it in words }.toDouble() / tokens.size >= minShare
         }.keys
         return detected + always.filter { it in lists }
     }
