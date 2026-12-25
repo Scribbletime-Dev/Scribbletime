@@ -124,7 +124,7 @@ Text on a mood circle is `#FBF3DE`.
 - App title "Scribbletime" in **IM Fell English** (old print letter).
 - **Settings → Font**: Clear (Literata), Classic (EB Garamond), Handwriting (Caveat, shown 35% larger), Typewriter (Courier Prime), Modern (Nunito Sans).
 - **Settings → Text size**: Small, Medium, Large.
-- Ruled lines in the editor follow the font and size, so text always sits on the lines.
+- Ruled lines in the editor follow the font and size, so text always sits on the lines. They are drawn from the measured text layout (`onTextLayout`, `LineHeightStyle.Trim.None`), so they also follow the phone's own font size; checked on the device on 25 Dec 2026 with several fonts and sizes.
 - All are free Google Fonts (OFL), **bundled** in `res/font/` as subsetted static files (Latin + Latin Extended, about 1 MB together). Licence: `THIRD_PARTY_NOTICES.md`.
 
 ### Where it lives in the code
