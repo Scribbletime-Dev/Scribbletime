@@ -92,11 +92,11 @@ fun VintageTopBar(
         title = title,
         navigationIcon = {
             if (showLogo) {
-                // As large as fits the 64dp bar, with a little air above and below.
+                // 40dp: chosen on the device; larger crowds the 64dp bar.
                 Image(
                     painterResource(R.drawable.logo_mark),
                     contentDescription = null,
-                    modifier = Modifier.padding(start = 12.dp, end = 4.dp).height(52.dp),
+                    modifier = Modifier.padding(start = 12.dp, end = 4.dp).height(40.dp),
                 )
             } else {
                 navigationIcon()
