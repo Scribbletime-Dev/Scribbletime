@@ -1,6 +1,13 @@
 package io.github.scribbletime.ui.theme
 
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.RowScope
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.res.painterResource
+import io.github.scribbletime.R
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
@@ -79,8 +86,11 @@ fun VintageTopBar(
     title: @Composable () -> Unit,
     navigationIcon: @Composable () -> Unit = {},
     actions: @Composable RowScope.() -> Unit = {},
+    /** Shows the small logo in the middle of the bar (main tabs only). */
+    showLogo: Boolean = false,
 ) {
     val v = LocalVintage.current
+    Box(Modifier.linenBar(lineAtBottom = true)) {
     TopAppBar(
         title = title,
         navigationIcon = navigationIcon,
@@ -92,6 +102,17 @@ fun VintageTopBar(
             navigationIconContentColor = v.gold,
             actionIconContentColor = v.gold,
         ),
-        modifier = Modifier.linenBar(lineAtBottom = true),
     )
+    if (showLogo) {
+        Box(
+            Modifier
+                .align(Alignment.TopCenter)
+                .windowInsetsPadding(TopAppBarDefaults.windowInsets)
+                .height(64.dp),
+            contentAlignment = Alignment.Center,
+        ) {
+            Image(painterResource(R.drawable.logo_mark), contentDescription = null, modifier = Modifier.height(36.dp))
+        }
+    }
+    }
 }

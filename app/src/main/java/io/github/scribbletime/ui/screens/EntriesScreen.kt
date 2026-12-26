@@ -94,7 +94,7 @@ fun EntriesScreen(vm: DiaryViewModel, onOpenNote: (LocalDate, Long) -> Unit) {
 
     Scaffold(
         containerColor = Color.Transparent,
-        topBar = { VintageTopBar(title = { Text(stringResource(R.string.tab_entries)) }) },
+        topBar = { VintageTopBar(title = { Text(stringResource(R.string.tab_entries)) }, showLogo = true) },
     ) { padding ->
         LazyColumn(
             modifier = Modifier.fillMaxSize(),

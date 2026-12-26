@@ -85,7 +85,7 @@ fun InsightsScreen(vm: DiaryViewModel) {
     val streak = remember(dates, today) { InsightsCalculator.currentStreak(dates, today) }
     val longest = remember(dates) { InsightsCalculator.longestStreak(dates) }
 
-    Scaffold(containerColor = Color.Transparent, topBar = { VintageTopBar(title = { Text(stringResource(R.string.tab_insights)) }) }) { padding ->
+    Scaffold(containerColor = Color.Transparent, topBar = { VintageTopBar(title = { Text(stringResource(R.string.tab_insights)) }, showLogo = true) }) { padding ->
         Column(
             Modifier
                 .padding(padding)

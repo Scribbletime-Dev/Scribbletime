@@ -89,6 +89,7 @@ fun CalendarScreen(vm: DiaryViewModel, onOpenDay: (LocalDate) -> Unit, onNewNote
                         style = MaterialTheme.typography.headlineSmall,
                     )
                 },
+                showLogo = true,
             )
         },
     ) { padding ->

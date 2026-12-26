@@ -1,22 +1,24 @@
 """Build every app icon file from the maintainer's logo drawing.
 
-The logo (scribbletime-logo.png, 2000x2000) is the visible part of the icon:
-a drawing on a ruled diary page. Android adaptive icons need the drawing and
-the page as separate layers, plus extra page around the edges, so this script
-rebuilds the page and lifts the drawing off it.
+Input: the drawing on a transparent background. The script draws the ruled
+diary page behind it (Android adaptive icons need the page with extra margin
+as a separate layer), fits the drawing inside Android's safe zone, and writes
+the launcher, monochrome, notification and store icons plus the small mark
+for the app's top bar.
 """
 import os, random, sys
 from PIL import Image, ImageDraw, ImageFilter
 
 src, res, store = sys.argv[1], sys.argv[2], sys.argv[3]
-LOGO = Image.open(src).convert('RGB')
-S = LOGO.size[0]                      # 2000: the visible 72dp
+# The logo drawing on a transparent background (any square size).
+ART = Image.open(src).convert('RGBA')
+S = 2000                              # the visible 72dp, in the page's measured units
 PAD = S // 4                          # 108dp canvas = 72dp + 2 x 18dp
 FULL = S + 2 * PAD
 PAPER = (246, 239, 224); LINE = (206, 208, 207); MARGIN = (218, 157, 144)
-LINE_TOP, LINE_STEP, LINE_H = 305, 355, 26     # measured from the logo
+LINE_TOP, LINE_STEP, LINE_H = 305, 355, 26     # measured from the first logo's page
 MARGIN_X0, MARGIN_X1 = 292, 335
-OPACITY = 0.77                                  # drawing is slightly see-through
+SAFE = 33 / 36                                 # safe zone (66dp) as a share of the visible 72dp
 
 def page():
     im = Image.new('RGB', (FULL, FULL), PAPER); d = ImageDraw.Draw(im)
@@ -35,29 +37,22 @@ def grain(im, seed=7):
     g = Image.new('RGB', (FULL, FULL), (90, 70, 45))
     return Image.composite(g, im, n.point(lambda v: max(0, v - 128) // 12))
 
-def drawing(bg):
-    """Lift the drawing off the page: ink is dark, the rays are saturated."""
-    out = Image.new('RGBA', (S, S)); o = out.load(); p = LOGO.load(); b = bg.load()
-    for y in range(S):
-        for x in range(S):
-            r, g, bl = p[x, y]; lum = (r + g + bl) / 3; sat = max(r, g, bl) - min(r, g, bl)
-            ink = min(1, max(0, (190 - lum) / 35)) if sat < 35 else 0   # the margin line is dark but coloured
-            ray = min(1, max(0, (sat - 42) / 22)) if x > MARGIN_X1 + 25 else 0
-            m = max(ink, ray)
-            if m <= 0: continue
-            br = b[x + PAD, y + PAD]
-            c = tuple(min(255, max(0, round((v - w * (1 - OPACITY)) / OPACITY))) for v, w in zip((r, g, bl), br))
-            o[x, y] = c + (round(255 * OPACITY * m),)
-    return out
+def fitted(size):
+    """The drawing, cropped and scaled so its farthest pixel sits on the safe-zone circle."""
+    a = ART.getchannel('A'); box = a.getbbox(); cut = ART.crop(box)
+    cx, cy = cut.size[0] / 2, cut.size[1] / 2; px = cut.getchannel('A').load(); r = 1
+    for y in range(0, cut.size[1], 4):
+        for x in range(0, cut.size[0], 4):
+            if px[x, y] > 40: r = max(r, ((x - cx) ** 2 + (y - cy) ** 2) ** 0.5)
+    k = (size / 2 * SAFE) / r
+    return cut.resize((round(cut.size[0] * k), round(cut.size[1] * k)), Image.LANCZOS)
 
 bg = page()
-art = drawing(bg)
-# 90%, centred: keeps the rays inside Android's safe zone in round masks
-SHRINK = 0.9; small = art.resize((round(S * SHRINK),) * 2, Image.LANCZOS); off = (FULL - small.size[0]) // 2
-fg = Image.new('RGBA', (FULL, FULL)); fg.alpha_composite(small, (off, off))
-mono_a = art.getchannel('A').point(lambda v: 255 if v > 40 else round(v * 255 / 40))
-mono = Image.new('RGBA', (FULL, FULL)); white = Image.new('RGBA', (S, S), (255, 255, 255, 255)); white.putalpha(mono_a)
-mono.alpha_composite(white.resize(small.size, Image.LANCZOS), (off, off))
+small = fitted(S); off = ((FULL - small.size[0]) // 2, (FULL - small.size[1]) // 2)
+fg = Image.new('RGBA', (FULL, FULL)); fg.alpha_composite(small, off)
+white = Image.new('RGBA', small.size, (255, 255, 255, 255))
+white.putalpha(small.getchannel('A').point(lambda v: 255 if v > 40 else round(v * 255 / 40)))
+mono = Image.new('RGBA', (FULL, FULL)); mono.alpha_composite(white, off)
 bg = grain(bg)
 
 for d, f in {'mdpi': 1, 'hdpi': 1.5, 'xhdpi': 2, 'xxhdpi': 3, 'xxxhdpi': 4}.items():
@@ -73,10 +68,13 @@ for d, f in {'mdpi': 1, 'hdpi': 1.5, 'xhdpi': 2, 'xxhdpi': 3, 'xxxhdpi': 4}.item
     ic.save(os.path.join(nd, 'ic_notification.png'), optimize=True)
 
 os.makedirs(store, exist_ok=True)
-LOGO.resize((512, 512), Image.LANCZOS).save(os.path.join(store, 'icon.png'), optimize=True)
-# check image next to the script (git-ignored): rebuilt icon vs original
-rebuilt = bg.copy().convert('RGBA'); rebuilt.alpha_composite(fg)
-chk = Image.new('RGB', (1024, 512), (47, 59, 82))
-chk.paste(LOGO.resize((512, 512)), (0, 0)); chk.paste(rebuilt.crop((PAD, PAD, PAD + S, PAD + S)).convert('RGB').resize((512, 512)), (512, 0))
-chk.save(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'icon-check.png'))
+full = bg.convert('RGBA'); full.alpha_composite(fg)
+visible = full.crop((PAD, PAD, PAD + S, PAD + S)).convert('RGB')
+visible.resize((512, 512), Image.LANCZOS).save(os.path.join(store, 'icon.png'), optimize=True)
+# small mark for the app's top bar (drawing only, transparent)
+cut = ART.crop(ART.getchannel('A').getbbox()); h = 192
+mark = cut.resize((round(cut.size[0] * h / cut.size[1]), h), Image.LANCZOS)
+nd = os.path.join(res, 'drawable-nodpi'); os.makedirs(nd, exist_ok=True)
+mark.save(os.path.join(nd, 'logo_mark.png'), optimize=True)
+visible.resize((512, 512)).save(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'icon-check.png'))
 print('ok')

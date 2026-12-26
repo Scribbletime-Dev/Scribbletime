@@ -182,7 +182,7 @@ fun SettingsScreen(vm: DiaryViewModel, onManageTags: () -> Unit, onHiddenWords: 
 
     Scaffold(
         containerColor = Color.Transparent,
-        topBar = { VintageTopBar(title = { Text(stringResource(R.string.tab_settings)) }) },
+        topBar = { VintageTopBar(title = { Text(stringResource(R.string.tab_settings)) }, showLogo = true) },
         snackbarHost = { SnackbarHost(snackbar) },
     ) { padding ->
         Column(
