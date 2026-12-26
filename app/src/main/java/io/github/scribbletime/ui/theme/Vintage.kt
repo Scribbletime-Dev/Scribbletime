@@ -3,6 +3,7 @@ package io.github.scribbletime.ui.theme
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.ui.res.painterResource
 import io.github.scribbletime.R
@@ -96,7 +97,8 @@ fun VintageTopBar(
                 Image(
                     painterResource(R.drawable.logo_mark),
                     contentDescription = null,
-                    modifier = Modifier.padding(start = 12.dp, end = 4.dp).height(40.dp),
+                    // Raised 10dp from centre, as chosen on the device.
+                    modifier = Modifier.padding(start = 12.dp, end = 4.dp).offset(y = (-10).dp).height(40.dp),
                 )
             } else {
                 navigationIcon()
