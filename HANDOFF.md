@@ -192,7 +192,7 @@ scribbletime/
    - Play Protect blocks the APK when opened from Files ("App geblokkeerd"); tap **Toch installeren**, or install over USB.
    - Fixed after the first device run: dark text in dark mode (default content colour is now the ink colour), light theme by default, live language preview on the first-launch screen, year in pixels as dots with ring for empty days, default tags translated, note editor redesigned (see section 3, "Note editor").
 3. **Check the design on the phone** against `design/scribbletime-demo.html` (grain strength, circle sizes, today's ring, fonts, dark mode) and tweak.
-4. **App icon** (the current one is a placeholder) and screenshots.
+4. **App icon: done 26 Dec 2026** (smiley with mood-coloured rays on a ruled page, chosen as option B; generator in `tools/icon/`). Still open: screenshots, and confirming the smiley drawing is the maintainer's own work and not a Canva element (Canva elements may not be used as a logo).
 5. **Release prep**: create a signing keystore (README → "Signed releases"), add the four repository secrets, tag `v0.1.0`. Optionally submit to **F-Droid** (the build already leaves out Google's dependency blob).
 6. **After the first public release**: every change to `Entry` needs a database version bump and a Room migration (schemas are exported to `app/schemas/`).
 
