@@ -89,6 +89,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.res.stringArrayResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextLayoutResult
@@ -123,7 +124,6 @@ import java.time.format.FormatStyle
 fun NoteEditorScreen(vm: DiaryViewModel, date: LocalDate, noteId: Long, onBack: () -> Unit) {
     var preview by rememberSaveable { mutableStateOf(false) }
     val editor = rememberNoteEditorState(vm, date, noteId)
-    val context = LocalContext.current
     var confirmDelete by remember { mutableStateOf(false) }
 
     Scaffold(
@@ -134,6 +134,8 @@ fun NoteEditorScreen(vm: DiaryViewModel, date: LocalDate, noteId: Long, onBack: 
                     Text(
                         if (date == LocalDate.now()) stringResource(R.string.today)
                         else date.format(DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM)),
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
                     )
                 },
                 navigationIcon = {
@@ -142,24 +144,6 @@ fun NoteEditorScreen(vm: DiaryViewModel, date: LocalDate, noteId: Long, onBack: 
                     }
                 },
                 actions = {
-                    TextButton(
-                        onClick = {
-                            TimePickerDialog(
-                                context,
-                                { _, h, m -> editor.time = h * 60 + m },
-                                editor.time / 60,
-                                editor.time % 60,
-                                DateFormat.is24HourFormat(context),
-                            ).show()
-                        },
-                        enabled = editor.loaded,
-                    ) {
-                        Icon(Icons.Filled.Schedule, contentDescription = stringResource(R.string.time))
-                        Text(
-                            " " + LocalTime.of(editor.time / 60, editor.time % 60)
-                                .format(DateTimeFormatter.ofLocalizedTime(FormatStyle.SHORT)),
-                        )
-                    }
                     IconButton(onClick = { editor.starred = !editor.starred }, enabled = editor.loaded) {
                         Icon(
                             if (editor.starred) Icons.Filled.Star else Icons.Filled.StarBorder,
@@ -295,6 +279,7 @@ private fun NoteEditor(vm: DiaryViewModel, editor: NoteEditorState, preview: Boo
     var tags by editor::tags
     var photos by editor::photos
     val loaded = editor.loaded
+    val context = LocalContext.current
     var showNewTag by remember { mutableStateOf(false) }
     var showMoods by remember { mutableStateOf(false) }
     var showTags by remember { mutableStateOf(false) }
@@ -316,7 +301,8 @@ private fun NoteEditor(vm: DiaryViewModel, editor: NoteEditorState, preview: Boo
     val templateBodies = stringArrayResource(R.array.template_bodies)
 
     Column(modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
-        // Mood, tags and photo in one compact row; the choices open in sheets.
+        // Time, mood, tags and photo in one compact row; the choices open in sheets.
+        // The time lives here, not in the top bar, so the bar keeps room for the title.
         FlowRow(
             Modifier
                 .fillMaxWidth()
@@ -324,6 +310,25 @@ private fun NoteEditor(vm: DiaryViewModel, editor: NoteEditorState, preview: Boo
             horizontalArrangement = Arrangement.spacedBy(6.dp),
             verticalArrangement = Arrangement.Center,
         ) {
+            AssistChip(
+                onClick = {
+                    TimePickerDialog(
+                        context,
+                        { _, h, m -> editor.time = h * 60 + m },
+                        editor.time / 60,
+                        editor.time % 60,
+                        DateFormat.is24HourFormat(context),
+                    ).show()
+                },
+                label = {
+                    Text(
+                        LocalTime.of(editor.time / 60, editor.time % 60)
+                            .format(DateTimeFormatter.ofLocalizedTime(FormatStyle.SHORT)),
+                    )
+                },
+                leadingIcon = { Icon(Icons.Filled.Schedule, stringResource(R.string.time), Modifier.size(18.dp)) },
+                enabled = loaded,
+            )
             val chosen = Mood.of(mood)
             AssistChip(
                 onClick = { showMoods = true },
