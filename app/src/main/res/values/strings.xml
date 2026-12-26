@@ -184,6 +184,10 @@
 
     <!-- Vintage design: filters sheet, fonts, text size -->
     <string name="filters">Filters</string>
+    <string name="star_note">Mark with a star</string>
+    <string name="unstar_note">Remove star</string>
+    <string name="starred">Starred</string>
+    <string name="starred_only">Starred only</string>
     <string name="remove_filter">Remove filter</string>
     <string name="period">Period</string>
     <string name="mood_heading">Mood</string>

@@ -6,6 +6,8 @@ import androidx.room.Room
 import androidx.room.RoomDatabase
 import androidx.room.TypeConverter
 import androidx.room.TypeConverters
+import androidx.room.migration.Migration
+import androidx.sqlite.db.SupportSQLiteDatabase
 import org.json.JSONArray
 
 class Converters {
@@ -19,15 +21,24 @@ class Converters {
     }
 }
 
-// Still version 1: nothing has been released yet. After the first public release,
-// every schema change needs a version bump and a Migration (see exported schemas/).
-@Database(entities = [Entry::class], version = 1, exportSchema = true)
+/** Version 2 adds [Entry.starred]. Existing notes start without a star. */
+val MIGRATION_1_2 = object : Migration(1, 2) {
+    override fun migrate(db: SupportSQLiteDatabase) {
+        db.execSQL("ALTER TABLE entries ADD COLUMN starred INTEGER NOT NULL DEFAULT 0")
+    }
+}
+
+// Every schema change needs a version bump and a Migration (see exported schemas/):
+// people's diaries must survive every update. Never use a destructive fallback.
+@Database(entities = [Entry::class], version = 2, exportSchema = true)
 @TypeConverters(Converters::class)
 abstract class DiaryDatabase : RoomDatabase() {
     abstract fun entries(): EntryDao
 
     companion object {
         fun build(context: Context): DiaryDatabase =
-            Room.databaseBuilder(context, DiaryDatabase::class.java, "scribbletime.db").build()
+            Room.databaseBuilder(context, DiaryDatabase::class.java, "scribbletime.db")
+                .addMigrations(MIGRATION_1_2)
+                .build()
     }
 }

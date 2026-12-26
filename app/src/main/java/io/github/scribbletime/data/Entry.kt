@@ -1,5 +1,6 @@
 package io.github.scribbletime.data
 
+import androidx.room.ColumnInfo
 import androidx.room.Entity
 import androidx.room.Index
 import androidx.room.PrimaryKey
@@ -14,6 +15,7 @@ import java.time.LocalTime
  * @property mood 0 = no mood set, 1..5 = awful..great.
  * @property tags tag names (activities), e.g. "Work", "Sport".
  * @property photos file names inside the app's private `photos/` folder.
+ * @property starred marked with a star by the user, to find it back quickly.
  * @property createdAt creation time in ms; stable identity across backups and devices.
  */
 @Entity(tableName = "entries", indices = [Index("date"), Index("createdAt")])
@@ -25,6 +27,7 @@ data class Entry(
     val mood: Int = 0,
     val tags: List<String> = emptyList(),
     val photos: List<String> = emptyList(),
+    @ColumnInfo(defaultValue = "0") val starred: Boolean = false,
     val createdAt: Long = 0,
     val updatedAt: Long = 0,
 )

@@ -13,6 +13,7 @@ private val MOOD_NAMES = mapOf(1 to "Awful", 2 to "Bad", 3 to "Okay", 4 to "Good
 
 private fun Entry.metaLine(): String =
     listOfNotNull(
+        "★".takeIf { starred },
         MOOD_NAMES[mood]?.let { "Mood: $it" },
         tags.takeIf { it.isNotEmpty() }?.joinToString(", ", prefix = "Tags: "),
     ).joinToString(" · ")

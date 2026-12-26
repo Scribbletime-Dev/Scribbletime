@@ -44,6 +44,15 @@ class InsightsCalculatorTest {
     }
 
     @Test
+    fun filter_starredOnly() {
+        val list = listOf(entry(0).copy(starred = true), entry(1), entry(2).copy(starred = true, mood = 4))
+        assertEquals(3, list.applyFilter(EntryFilter(), today).size)
+        assertEquals(2, list.applyFilter(EntryFilter(starredOnly = true), today).size)
+        assertEquals(1, list.applyFilter(EntryFilter(starredOnly = true, moods = setOf(4)), today).size)
+        assertTrue(EntryFilter(starredOnly = true).isActive)
+    }
+
+    @Test
     fun filter_periodAndTags() {
         val list = listOf(
             entry(0, tags = listOf("Sport", "Work")),

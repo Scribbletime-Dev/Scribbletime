@@ -21,6 +21,7 @@ import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.Star
 import androidx.compose.material3.Card
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExtendedFloatingActionButton
@@ -191,6 +192,9 @@ fun NoteCard(vm: DiaryViewModel, note: Entry, showDate: Boolean, query: String, 
                 color = v.sepia,
                 modifier = Modifier.weight(1f),
             )
+            if (note.starred) {
+                Icon(Icons.Filled.Star, stringResource(R.string.starred), tint = v.gold, modifier = Modifier.size(18.dp))
+            }
             if (mood != null) {
                 MoodDot(mood.color)
                 Text(stringResource(mood.label), style = MaterialTheme.typography.bodyMedium, fontStyle = FontStyle.Italic, color = v.sepia)

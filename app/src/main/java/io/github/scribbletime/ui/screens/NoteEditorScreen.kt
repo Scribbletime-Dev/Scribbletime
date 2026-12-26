@@ -34,6 +34,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.FormatListBulleted
 import androidx.compose.material.icons.filled.AddPhotoAlternate
@@ -46,6 +47,8 @@ import androidx.compose.material.icons.filled.FormatBold
 import androidx.compose.material.icons.filled.FormatItalic
 import androidx.compose.material.icons.filled.Lightbulb
 import androidx.compose.material.icons.filled.Schedule
+import androidx.compose.material.icons.filled.Star
+import androidx.compose.material.icons.filled.StarBorder
 import androidx.compose.material.icons.filled.Title
 import androidx.compose.material.icons.filled.Visibility
 import androidx.compose.material3.AlertDialog
@@ -157,6 +160,13 @@ fun NoteEditorScreen(vm: DiaryViewModel, date: LocalDate, noteId: Long, onBack: 
                                 .format(DateTimeFormatter.ofLocalizedTime(FormatStyle.SHORT)),
                         )
                     }
+                    IconButton(onClick = { editor.starred = !editor.starred }, enabled = editor.loaded) {
+                        Icon(
+                            if (editor.starred) Icons.Filled.Star else Icons.Filled.StarBorder,
+                            stringResource(if (editor.starred) R.string.unstar_note else R.string.star_note),
+                            tint = if (editor.starred) LocalVintage.current.gold else LocalContentColor.current,
+                        )
+                    }
                     IconButton(onClick = { preview = !preview }) {
                         Icon(
                             if (preview) Icons.Filled.Edit else Icons.Filled.Visibility,
@@ -196,6 +206,7 @@ data class Snapshot(
     val mood: Int,
     val tags: List<String>,
     val photos: List<String>,
+    val starred: Boolean,
 )
 
 /** Holds one note while it is edited, and autosaves it. */
@@ -213,11 +224,12 @@ class NoteEditorState(
     var mood by mutableIntStateOf(0)
     var tags by mutableStateOf(listOf<String>())
     var photos by mutableStateOf(listOf<String>())
+    var starred by mutableStateOf(false)
     var loaded by mutableStateOf(false)
-    private var saved by mutableStateOf(Snapshot(time, "", 0, emptyList(), emptyList()))
+    private var saved by mutableStateOf(Snapshot(time, "", 0, emptyList(), emptyList(), false))
     private var deleted = false
 
-    val snapshot: Snapshot get() = Snapshot(time, value.text, mood, tags, photos)
+    val snapshot: Snapshot get() = Snapshot(time, value.text, mood, tags, photos, starred)
     val isDirty: Boolean get() = loaded && !deleted && snapshot != saved
 
     suspend fun load() {
@@ -229,6 +241,7 @@ class NoteEditorState(
             mood = note.mood
             tags = note.tags
             photos = note.photos
+            starred = note.starred
         }
         saved = snapshot
         loaded = true
@@ -242,6 +255,7 @@ class NoteEditorState(
         mood = s.mood,
         tags = s.tags,
         photos = s.photos,
+        starred = s.starred,
         createdAt = createdAt,
     )
 

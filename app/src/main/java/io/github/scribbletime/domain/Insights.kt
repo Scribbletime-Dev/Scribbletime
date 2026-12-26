@@ -14,16 +14,19 @@ data class EntryFilter(
     /** An entry must have every selected tag. */
     val tags: Set<String> = emptySet(),
     val period: Period = Period.ALL,
+    /** Only notes marked with a star. */
+    val starredOnly: Boolean = false,
 ) {
     val isActive: Boolean
-        get() = query.isNotBlank() || moods.isNotEmpty() || tags.isNotEmpty() || period != Period.ALL
+        get() = query.isNotBlank() || moods.isNotEmpty() || tags.isNotEmpty() || period != Period.ALL || starredOnly
 }
 
 fun List<Entry>.applyFilter(f: EntryFilter, today: LocalDate = LocalDate.now()): List<Entry> {
     val q = f.query.trim()
     val from = f.period.days?.let { today.minusDays(it - 1).toString() }
     return filter { e ->
-        (f.moods.isEmpty() || e.mood in f.moods) &&
+        (!f.starredOnly || e.starred) &&
+            (f.moods.isEmpty() || e.mood in f.moods) &&
             (q.isEmpty() || e.text.contains(q, ignoreCase = true)) &&
             (from == null || e.date >= from) &&
             e.tags.containsAll(f.tags)

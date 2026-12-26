@@ -7,7 +7,7 @@ import java.time.LocalDate
 /** Plain, human-readable backup format so people can always get their data out. */
 object BackupJson {
     private const val FORMAT = "scribbletime-backup"
-    private const val VERSION = 3
+    private const val VERSION = 4
 
     fun encode(entries: List<Entry>): String {
         val array = JSONArray()
@@ -20,6 +20,7 @@ object BackupJson {
                     .put("mood", e.mood)
                     .put("tags", JSONArray(e.tags))
                     .put("photos", JSONArray(e.photos))
+                    .put("starred", e.starred)
                     .put("createdAt", e.createdAt)
                     .put("updatedAt", e.updatedAt),
             )
@@ -32,7 +33,7 @@ object BackupJson {
     }
 
     /**
-     * Reads versions 1–3. Older files had one note per day without time or createdAt;
+     * Reads versions 1–4. Stars exist since version 4. Older files had one note per day without time or createdAt;
      * those get 12:00 and use updatedAt as their identity.
      */
     fun decode(json: String): List<Entry> {
@@ -49,6 +50,7 @@ object BackupJson {
                 mood = o.optInt("mood", 0).coerceIn(0, 5),
                 tags = o.optJSONArray("tags").toStrings(),
                 photos = o.optJSONArray("photos").toStrings(),
+                starred = o.optBoolean("starred", false),
                 createdAt = o.optLong("createdAt", updatedAt),
                 updatedAt = updatedAt,
             )

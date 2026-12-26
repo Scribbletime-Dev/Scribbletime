@@ -113,8 +113,12 @@ class DiaryViewModel(private val app: ScribbletimeApp) : ViewModel() {
 
     fun setPeriod(period: Period) = _filter.update { it.copy(period = period) }
 
-    /** Clears period, mood and tag filters but keeps the search text. */
-    fun clearFilters() = _filter.update { it.copy(moods = emptySet(), tags = emptySet(), period = Period.ALL) }
+    fun toggleStarredOnly() = _filter.update { it.copy(starredOnly = !it.starredOnly) }
+
+    /** Clears period, mood, tag and star filters but keeps the search text. */
+    fun clearFilters() = _filter.update {
+        it.copy(moods = emptySet(), tags = emptySet(), period = Period.ALL, starredOnly = false)
+    }
 
     fun clearFilter() {
         _filter.value = EntryFilter()

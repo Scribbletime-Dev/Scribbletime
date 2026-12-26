@@ -194,7 +194,8 @@ scribbletime/
 3. **Check the design on the phone** against `design/scribbletime-demo.html` (grain strength, circle sizes, today's ring, fonts, dark mode) and tweak.
 4. **App icon: done 26 Dec 2026** (smiley with mood-coloured rays on a ruled page). The first version used Canva elements, which may not be used as a logo, so the maintainer redrew it themselves: `tools/icon/scribbletime-logo.png`, generator `tools/icon/make_icon.py`. Still open: screenshots.
 5. **Release prep**: create a signing keystore (README → "Signed releases"), add the four repository secrets, tag `v0.1.0`. Optionally submit to **F-Droid** (the build already leaves out Google's dependency blob).
-6. **After the first public release**: every change to `Entry` needs a database version bump and a Room migration (schemas are exported to `app/schemas/`).
+6. **Database migrations: required from now on**, not only after release, because the maintainer keeps a real diary in the app. Database is at version 2 (26 Dec 2026: `starred` added, `MIGRATION_1_2`). Every change to `Entry` needs a version bump and a Room migration (schemas are exported to `app/schemas/`); never a destructive fallback. Before installing a build that migrates, copy the phone database to `Backups/` (git-ignored) with `adb exec-out run-as io.github.scribbletime cat databases/<file>`.
+7. **Starred notes** (26 Dec 2026): star in the editor top bar, star on note cards, star toggle next to the filter button on Entries plus a chip in the filter sheet. Backup format version 4 stores `starred`; exports show ★.
 
 ### Test checklist
 - [ ] First launch shows the language screen; switching language in Settings works

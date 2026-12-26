@@ -182,6 +182,10 @@
 
     <!-- Vintage design: filters sheet, fonts, text size -->
     <string name="filters">Filters</string>
+    <string name="star_note">Met ster markeren</string>
+    <string name="unstar_note">Ster verwijderen</string>
+    <string name="starred">Met ster</string>
+    <string name="starred_only">Alleen met ster</string>
     <string name="remove_filter">Filter verwijderen</string>
     <string name="period">Periode</string>
     <string name="mood_heading">Stemming</string>

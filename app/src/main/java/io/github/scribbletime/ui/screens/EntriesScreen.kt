@@ -23,6 +23,8 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Search
+import androidx.compose.material.icons.filled.Star
+import androidx.compose.material.icons.filled.StarBorder
 import androidx.compose.material.icons.filled.Tune
 import androidx.compose.material3.Badge
 import androidx.compose.material3.BadgedBox
@@ -120,6 +122,18 @@ fun EntriesScreen(vm: DiaryViewModel, onOpenNote: (LocalDate, Long) -> Unit) {
                             }
                         },
                     )
+                    IconButton(
+                        onClick = { vm.toggleStarredOnly() },
+                        modifier = Modifier
+                            .size(52.dp)
+                            .border(1.5.dp, if (filter.starredOnly) v.gold else v.sepia, RoundedCornerShape(4.dp)),
+                    ) {
+                        Icon(
+                            if (filter.starredOnly) Icons.Filled.Star else Icons.Filled.StarBorder,
+                            stringResource(R.string.starred_only),
+                            tint = if (filter.starredOnly) v.gold else v.sepia,
+                        )
+                    }
                     BadgedBox(badge = { if (active > 0) Badge(containerColor = v.wax, contentColor = v.onWax) { Text("$active") } }) {
                         IconButton(
                             onClick = { sheetOpen = true },
@@ -140,6 +154,9 @@ fun EntriesScreen(vm: DiaryViewModel, onOpenNote: (LocalDate, Long) -> Unit) {
                             .horizontalScroll(rememberScrollState()),
                         horizontalArrangement = Arrangement.spacedBy(8.dp),
                     ) {
+                        if (filter.starredOnly) {
+                            RemovableChip(stringResource(R.string.starred)) { vm.toggleStarredOnly() }
+                        }
                         if (filter.period != Period.ALL) {
                             RemovableChip(stringResource(periodLabel(filter.period))) { vm.setPeriod(Period.ALL) }
                         }
@@ -197,7 +214,8 @@ fun EntriesScreen(vm: DiaryViewModel, onOpenNote: (LocalDate, Long) -> Unit) {
     }
 }
 
-private fun EntryFilter.activeCount(): Int = (if (period != Period.ALL) 1 else 0) + moods.size + tags.size
+private fun EntryFilter.activeCount(): Int =
+    (if (period != Period.ALL) 1 else 0) + (if (starredOnly) 1 else 0) + moods.size + tags.size
 
 @Composable
 private fun RemovableChip(label: String, dot: Mood? = null, onRemove: () -> Unit) {
@@ -264,6 +282,13 @@ private fun FilterSheet(
                     .size(width = 40.dp, height = 4.dp)
                     .background(v.line, RoundedCornerShape(2.dp))
                     .align(Alignment.CenterHorizontally),
+            )
+            SheetHeading(stringResource(R.string.starred))
+            FilterChip(
+                selected = filter.starredOnly,
+                onClick = { vm.toggleStarredOnly() },
+                label = { Text(stringResource(R.string.starred_only)) },
+                leadingIcon = { Icon(Icons.Filled.Star, null, tint = v.gold, modifier = Modifier.size(18.dp)) },
             )
             SheetHeading(stringResource(R.string.period))
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
