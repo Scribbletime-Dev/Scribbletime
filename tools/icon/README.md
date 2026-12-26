@@ -4,7 +4,7 @@
 
 - adaptive launcher icon: `mipmap-*/ic_launcher_{background,foreground,monochrome}.png`. The script draws the ruled diary page as the background layer and fits the drawing inside Android's safe zone.
 - notification icon: `drawable-*/ic_notification.png` (the drawing only, white)
-- top bar mark: `drawable-nodpi/logo_mark.png` (shown in the middle of the main tabs' top bar)
+- top bar mark: `drawable-nodpi/logo_mark.png` (shown left of the title in the main tabs top bar)
 - store icon (512 px): `fastlane/metadata/android/en-US/images/icon.png`
 
 `scribbletime-logo.png` is the earlier version of the logo, drawn on the page; the page measurements in the script come from it.

@@ -1,11 +1,9 @@
 package io.github.scribbletime.ui.theme
 
 import androidx.compose.foundation.Image
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.windowInsetsPadding
-import androidx.compose.ui.Alignment
+import androidx.compose.foundation.layout.padding
 import androidx.compose.ui.res.painterResource
 import io.github.scribbletime.R
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -86,14 +84,24 @@ fun VintageTopBar(
     title: @Composable () -> Unit,
     navigationIcon: @Composable () -> Unit = {},
     actions: @Composable RowScope.() -> Unit = {},
-    /** Shows the small logo in the middle of the bar (main tabs only). */
+    /** Shows the logo left of the title (main tabs only). */
     showLogo: Boolean = false,
 ) {
     val v = LocalVintage.current
-    Box(Modifier.linenBar(lineAtBottom = true)) {
     TopAppBar(
         title = title,
-        navigationIcon = navigationIcon,
+        navigationIcon = {
+            if (showLogo) {
+                // As large as fits the 64dp bar, with a little air above and below.
+                Image(
+                    painterResource(R.drawable.logo_mark),
+                    contentDescription = null,
+                    modifier = Modifier.padding(start = 12.dp, end = 4.dp).height(52.dp),
+                )
+            } else {
+                navigationIcon()
+            }
+        },
         actions = actions,
         colors = TopAppBarDefaults.topAppBarColors(
             containerColor = Color.Transparent,
@@ -102,17 +110,6 @@ fun VintageTopBar(
             navigationIconContentColor = v.gold,
             actionIconContentColor = v.gold,
         ),
+        modifier = Modifier.linenBar(lineAtBottom = true),
     )
-    if (showLogo) {
-        Box(
-            Modifier
-                .align(Alignment.TopCenter)
-                .windowInsetsPadding(TopAppBarDefaults.windowInsets)
-                .height(64.dp),
-            contentAlignment = Alignment.Center,
-        ) {
-            Image(painterResource(R.drawable.logo_mark), contentDescription = null, modifier = Modifier.height(36.dp))
-        }
-    }
-    }
 }
