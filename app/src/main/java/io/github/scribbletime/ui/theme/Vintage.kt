@@ -97,8 +97,8 @@ fun VintageTopBar(
                 Image(
                     painterResource(R.drawable.logo_mark),
                     contentDescription = null,
-                    // Raised 10dp from centre, as chosen on the device.
-                    modifier = Modifier.padding(start = 12.dp, end = 4.dp).offset(y = (-10).dp).height(40.dp),
+                    // Raised 5dp from centre, as chosen on the device.
+                    modifier = Modifier.padding(start = 12.dp, end = 4.dp).offset(y = (-5).dp).height(40.dp),
                 )
             } else {
                 navigationIcon()
