@@ -58,4 +58,5 @@ jobs:
         with:
           files: |
             scribbletime-*.apk
-          fail_on_unmatched_files: false
+          body_path: release-notes/${{ github.ref_name }}.md
+          fail_on_unmatched_files: true

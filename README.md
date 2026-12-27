@@ -6,6 +6,7 @@ A free, open-source, offline diary for Android. Write as many notes per day as y
 - Any number of notes per day, autosaved. A day opens as a timeline; tap **+ Note** to add one, and set its time.
 - Five moods (Awful → Great) per note; the calendar shows each day's average mood.
 - Tags (activities such as Work, Sport, Friends), managed and ordered in Settings.
+- Star the notes that matter and filter on starred notes.
 - Up to 5 photos per pick; photos are scaled down and stripped of EXIF/GPS data.
 - Light Markdown: headings, bold, italic, bullet lists, checklists, with a preview mode.
 - Writing prompts and templates (gratitude, daily review, three good things, morning pages).
@@ -31,6 +32,14 @@ A free, open-source, offline diary for Android. Write as many notes per day as y
 A light vintage diary look: beige paper with fine grain, ruled pages, wax-red accents, and a choice of five bundled fonts and three text sizes.
 
 English and Dutch UI. The app asks for a language on first launch and it can be changed any time in Settings (also via Android's per-app language setting on Android 13+).
+
+## Install
+
+1. On your phone, open the [latest release](https://github.com/Scribbletime-Dev/Scribbletime/releases/latest) and download `scribbletime-v….apk`.
+2. Open the file. Android asks once to allow installs from your browser or file manager: allow it.
+3. Google Play Protect may warn that it doesn't know the app, because it isn't from the Play Store. Choose *More details* → *Install anyway*.
+
+Updates install over the previous version and keep your notes. Requires Android 8.0 or newer.
 
 ## Tech
 
@@ -106,14 +115,11 @@ Locally, set `SCRIBBLETIME_KEYSTORE`, `SCRIBBLETIME_KEYSTORE_PASSWORD`, `SCRIBBL
 
 ## Translations
 
-All UI text is in `app/src/main/res/values/strings.xml` and `arrays.xml` (prompts, templates). Copy them to `values-xx/`, translate, then add the locale to `res/xml/locales_config.xml` and to `Languages.all` in `ui/Languages.kt`. Each language adds roughly 10–20 KB to the app. Default tag names and the word-pattern stop list are English for now.
+All UI text is in `app/src/main/res/values/strings.xml` and `arrays.xml` (prompts, templates). Copy them to `values-xx/`, translate, then add the locale to `res/xml/locales_config.xml` and to `Languages.all` in `ui/Languages.kt`. Each language adds roughly 10–20 KB to the app. Default tag names are translated per language; the word patterns use bundled stop-word lists (`assets/stopwords/`, from stopwords-iso, MIT) for 58 languages.
 
-## Before the first public release
+## Keeping users' data safe
 
-The package ID is `io.github.scribbletime`. It can never change after the first public release.
-
-
-The database is still at version 1 (one row per note). Once people have the app installed, every change to `Entry` needs a version bump plus a Room `Migration`; the exported schemas in `app/schemas/` make that testable.
+The package ID is `io.github.scribbletime` and can never change. Every change to `Entry` needs a database version bump plus a Room `Migration` (never a destructive fallback); the exported schemas in `app/schemas/` make that testable.
 
 ## License
 
