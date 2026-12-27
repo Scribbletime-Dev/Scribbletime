@@ -54,7 +54,6 @@ import io.github.scribbletime.domain.dayMoods
 import io.github.scribbletime.ui.DiaryViewModel
 import io.github.scribbletime.ui.Mood
 import io.github.scribbletime.ui.OnMood
-import io.github.scribbletime.ui.theme.BrandFont
 import io.github.scribbletime.ui.theme.LocalVintage
 import io.github.scribbletime.ui.theme.VintageTopBar
 import io.github.scribbletime.ui.theme.dashedBottom
@@ -83,11 +82,7 @@ fun CalendarScreen(vm: DiaryViewModel, onOpenDay: (LocalDate) -> Unit, onNewNote
         topBar = {
             VintageTopBar(
                 title = {
-                    Text(
-                        stringResource(R.string.app_name),
-                        fontFamily = BrandFont,
-                        style = MaterialTheme.typography.headlineSmall,
-                    )
+                    Text(stringResource(R.string.tab_calendar))
                 },
                 showLogo = true,
             )

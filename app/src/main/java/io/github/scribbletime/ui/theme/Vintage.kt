@@ -1,7 +1,14 @@
 package io.github.scribbletime.ui.theme
 
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
@@ -85,21 +92,34 @@ fun VintageTopBar(
     title: @Composable () -> Unit,
     navigationIcon: @Composable () -> Unit = {},
     actions: @Composable RowScope.() -> Unit = {},
-    /** Shows the logo left of the title (main tabs only). */
+    /** Main tabs: logo and "Scribbletime" on the left, the page title on the right. */
     showLogo: Boolean = false,
 ) {
     val v = LocalVintage.current
     TopAppBar(
-        title = title,
+        title = {
+            if (showLogo) {
+                Box(Modifier.fillMaxWidth().padding(end = 8.dp), contentAlignment = Alignment.CenterEnd) { title() }
+            } else {
+                title()
+            }
+        },
         navigationIcon = {
             if (showLogo) {
-                // 40dp: chosen on the device; larger crowds the 64dp bar.
-                Image(
-                    painterResource(R.drawable.logo_mark),
-                    contentDescription = null,
-                    // Raised 5dp from centre, as chosen on the device.
-                    modifier = Modifier.padding(start = 12.dp, end = 4.dp).offset(y = (-5).dp).height(40.dp),
-                )
+                Row(Modifier.padding(start = 12.dp, end = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Image(
+                        painterResource(R.drawable.logo_mark),
+                        contentDescription = null,
+                        // Raised a little: the rays make the drawing look low when centred.
+                        modifier = Modifier.offset(y = (-4).dp).height(34.dp),
+                    )
+                    Text(
+                        stringResource(R.string.app_name),
+                        fontFamily = BrandFont,
+                        style = MaterialTheme.typography.titleLarge,
+                        modifier = Modifier.padding(start = 6.dp),
+                    )
+                }
             } else {
                 navigationIcon()
             }
